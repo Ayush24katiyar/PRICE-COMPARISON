@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.browser import BrowserEngine
 from app.core.config import get_settings
+from app.core.ratelimit import SlidingWindowLimiter
 from app.db.sqlite import init_db
 from app.providers import registry
 from app.routers import health, location, search
@@ -170,9 +171,13 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
     )
+    settings = get_settings()
+    app.state.limiter = SlidingWindowLimiter(
+        settings.search_rate_limit, settings.search_rate_window
+    )
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=_cors_origins(get_settings().frontend_origins),
+        allow_origins=_cors_origins(settings.frontend_origins),
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],

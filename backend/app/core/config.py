@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     profile_dir: str = ".browser"
     proxy_url: str | None = None
     frontend_origins: str = "http://localhost:3000"
+    search_rate_limit: int = 10
+    search_rate_window: float = 60.0
+    # X-Forwarded-For is spoofable and must stay off unless a trusted proxy sets it.
+    trust_forwarded_for: bool = False
 
 
 @lru_cache

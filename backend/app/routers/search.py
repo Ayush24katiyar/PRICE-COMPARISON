@@ -1,9 +1,11 @@
+from math import ceil
 from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import ValidationError
 
 from app.core.config import get_settings
+from app.core.ratelimit import SlidingWindowLimiter
 from app.models.search import Location, SearchResponse
 from app.services import orchestrator
 from app.services.grouping import group_offers
@@ -16,7 +18,45 @@ from app.services.location import (
 router = APIRouter(tags=["search"])
 
 
-@router.get("/search", response_model=SearchResponse)
+def _client_key(request: Request, trust_forwarded_for: bool) -> str:
+    if trust_forwarded_for:
+        forwarded_for = request.headers.get("x-forwarded-for")
+        if forwarded_for:
+            first = forwarded_for.split(",")[0].strip()
+            if first:
+                return first
+    client = request.client
+    if client is not None and client.host:
+        return client.host
+    return "unknown"
+
+
+async def _enforce_search_rate_limit(request: Request) -> None:
+    settings = get_settings()
+    if settings.search_rate_limit <= 0:
+        return
+    limiter = getattr(request.app.state, "limiter", None)
+    if limiter is None:
+        limiter = SlidingWindowLimiter(
+            settings.search_rate_limit, settings.search_rate_window
+        )
+        request.app.state.limiter = limiter
+    allowed, retry_after = limiter.allow(
+        _client_key(request, settings.trust_forwarded_for)
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many searches from this client; try again shortly.",
+            headers={"Retry-After": str(max(1, ceil(retry_after)))},
+        )
+
+
+@router.get(
+    "/search",
+    response_model=SearchResponse,
+    dependencies=[Depends(_enforce_search_rate_limit)],
+)
 async def search(
     request: Request,
     q: Annotated[str, Query(min_length=1, max_length=80)],

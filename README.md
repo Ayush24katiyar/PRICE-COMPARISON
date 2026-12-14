@@ -15,6 +15,14 @@ TTL. The orchestrator adds single-flight deduplication, a per-provider
 semaphore and a circuit breaker. That state is in memory; the only sqlite store
 is the optional saved-location list.
 
+On a cold start the first page paint is immediate and shows a "starting up"
+state while platform sessions warm. Warm-up proves itself by running one real
+search per platform. The first real search took ~6s in measurements. If one
+platform's WAF rejects warm-up, readiness can take up to ~2.5 minutes to
+settle; during that window platforms are skipped as `status: "warming"` and
+the page self-refreshes once they are ready. These are measured figures, not
+guarantees.
+
 `frontend/` is a Next.js App Router app. Search pages render on the server for
 SEO, the location picker supports PIN, area search and browser geolocation, and
 results are grouped by product with the cheapest price and cross-store spread.
@@ -25,7 +33,7 @@ results are grouped by product with the cheapest price and cross-store spread.
 | --- | --- |
 | Blinkit | ✅ live - `POST /v1/layout/search` with lat/lon headers |
 | Zepto | ✅ live - `search-federator-service`, 27 session headers harvested |
-| Swiggy Instamart | ✅ live - persistent Chrome profile; the AWS WAF challenge needs a retry |
+| Swiggy Instamart | ✅ live - persistent Chrome profile; currently WAF-blocked from some datacenter IPs, surfaces as `degraded`/`timeout`, and needs a clean egress IP |
 | BigBasket / BB Now | ✅ live - `listing-svc` after a homepage warm |
 
 Probed, not integrated:
@@ -55,11 +63,25 @@ npm run dev
 The frontend needs `API_URL` pointing at the backend (default
 `http://localhost:8000`).
 
+## Configuration
+
+`/api/v1/search` is rate-limited per client; no other route is. Settings come
+from the environment:
+
+| Env | Default | Meaning |
+| --- | --- | --- |
+| `SEARCH_RATE_LIMIT` | `10` | Searches per window per client; `<= 0` disables |
+| `SEARCH_RATE_WINDOW` | `60.0` | Window in seconds |
+| `TRUST_FORWARDED_FOR` | `false` | Trust `X-Forwarded-For` for the client key; spoofable, so only enable behind a trusted proxy that sets it |
+
+On rejection the search route returns 429 with a `Retry-After` header.
+
 ## API
 
 - `GET /api/v1/search?q=&lat=&lng=&pincode=` - offers per platform, plus
   `groups` (the same product across platforms, with cheapest/costliest/spread).
 - `GET /api/v1/health` - status, browser availability, providers and breakers.
+- `GET /api/v1/ready` - 503 with `Retry-After` until warm, then `{"ready":true,"degraded":[...]}`.
 - `GET /api/v1/location/resolve?pincode=` - PIN to coords, area, city, state.
 - `GET /api/v1/location/search?q=` - free-text place search (area, city, PIN).
 - `POST /api/v1/location/save` - remember an anonymous device's used location.
@@ -85,6 +107,6 @@ payloads captured from each platform.
 
 - Adapters are reverse-engineered and break when a platform changes.
 - Datacenter IPs may be challenged; set `PROXY_URL` to change the egress.
-- A cold search takes about 13 seconds; warm cache responses are much faster.
+- A cold search can take longer than a warm one; the first real search measured ~6s, and readiness can take up to ~2.5 minutes to settle if a platform's WAF rejects warm-up. Warm cache responses are much faster.
 - Cache, single-flight state and circuit breakers are per process, not shared.
 - No order, cart or payment code exists, by design.

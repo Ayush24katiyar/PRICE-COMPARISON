@@ -10,7 +10,8 @@ import type {
 } from "@/lib/types";
 
 const DEFAULT_API_URL = "http://localhost:8000";
-const REQUEST_TIMEOUT_MS = 20_000;
+// Backend deadline is 20s, but a cold start can exceed the old 20s client timeout.
+const REQUEST_TIMEOUT_MS = 30_000;
 const PLATFORM_STATUSES: readonly string[] = [
   "ok",
   "warming",
