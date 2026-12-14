@@ -18,6 +18,6 @@ services:
       - key: DEFAULT_LNG
         value: "77.3505128"
       - key: FRONTEND_ORIGINS
-        sync: false # set to the Vercel URL in the dashboard
+        value: https://price-comparison.vercel.app # update in the dashboard if the Vercel domain differs
       - key: PYTHONIOENCODING
         value: utf-8
