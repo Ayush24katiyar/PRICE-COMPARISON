@@ -12,6 +12,7 @@ export default function PlatformSection({
   retryHref: string;
 }) {
   const isOk = result.status === "ok";
+  const isWarming = result.status === "warming";
   const offers = result.offers.slice(0, MAX_OFFERS);
   const errorText = result.error?.trim() ?? "";
 
@@ -39,6 +40,10 @@ export default function PlatformSection({
                 Live
               </span>
             </>
+          ) : isWarming ? (
+            <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
+              Starting
+            </span>
           ) : (
             <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
               Couldn’t fetch right now
@@ -63,6 +68,10 @@ export default function PlatformSection({
             No matching offers from {result.display_name} right now.
           </p>
         )
+      ) : isWarming ? (
+        <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+          Not queried yet — this store’s session is still warming up.
+        </p>
       ) : (
         <div className="mt-3 rounded-md border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/40">
           <p className="text-xs break-words text-zinc-500 dark:text-zinc-400">

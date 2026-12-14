@@ -13,6 +13,7 @@ const DEFAULT_API_URL = "http://localhost:8000";
 const REQUEST_TIMEOUT_MS = 20_000;
 const PLATFORM_STATUSES: readonly string[] = [
   "ok",
+  "warming",
   "unavailable",
   "error",
   "timeout",
@@ -97,6 +98,13 @@ function isSearchResponse(value: unknown): value is SearchResponse {
     (value.groups === undefined ||
       value.groups === null ||
       Array.isArray(value.groups)) &&
+    (value.warming === undefined ||
+      value.warming === null ||
+      (Array.isArray(value.warming) &&
+        value.warming.every((name) => typeof name === "string"))) &&
+    (value.default_location_used === undefined ||
+      value.default_location_used === null ||
+      typeof value.default_location_used === "boolean") &&
     typeof value.fetched_at === "string"
   );
 }
@@ -118,14 +126,20 @@ function normalizeProductGroup(value: unknown): ProductGroup | null {
 
   const sortedOffers = [...offers].sort(
     (a, b) =>
-      a.price - b.price ||
       (a.unit_price_value ?? Number.POSITIVE_INFINITY) -
-        (b.unit_price_value ?? Number.POSITIVE_INFINITY),
+        (b.unit_price_value ?? Number.POSITIVE_INFINITY) ||
+      a.price - b.price,
+  );
+  const costliestOrder = [...offers].sort(
+    (a, b) =>
+      (b.unit_price_value ?? Number.NEGATIVE_INFINITY) -
+        (a.unit_price_value ?? Number.NEGATIVE_INFINITY) ||
+      b.price - a.price,
   );
   const cheapest = isOffer(value.cheapest) ? value.cheapest : sortedOffers[0];
   const costliest = isOffer(value.costliest)
     ? value.costliest
-    : sortedOffers[sortedOffers.length - 1];
+    : costliestOrder[0];
 
   const spread =
     typeof value.spread === "number" && Number.isFinite(value.spread)

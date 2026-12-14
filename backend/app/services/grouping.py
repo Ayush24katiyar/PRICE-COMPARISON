@@ -294,10 +294,6 @@ def _offer_sort_key(offer: Offer) -> tuple[int, float, float]:
     return 1, offer.price, offer.price
 
 
-def _dedupe_key(offer: Offer) -> tuple[float, str, str]:
-    return offer.price, offer.title, offer.product_url
-
-
 def _slug(text: str) -> str:
     return _NON_WORD_RE.sub("-", text.lower()).strip("-")
 
@@ -329,26 +325,42 @@ def _pick_title(offers: list[Offer], brand: str | None) -> str:
 
 def _build_group(cluster: _Cluster) -> ProductGroup:
     # One offer per platform: a platform listing the same pack twice would
-    # otherwise double-count it. Cheapest wins.
+    # otherwise double-count it. The better unit rate wins, not the lower
+    # sticker price, because a smaller pack can be cheaper up front.
     best_by_platform: dict[str, Offer] = {}
     for offer in cluster.offers:
         current = best_by_platform.get(offer.platform)
-        if current is None or _dedupe_key(offer) < _dedupe_key(current):
+        if current is None or _offer_sort_key(offer) < _offer_sort_key(current):
             best_by_platform[offer.platform] = offer
 
     offers = sorted(best_by_platform.values(), key=_offer_sort_key)
     cheapest = offers[0]
-    costliest = max(offers, key=lambda offer: (offer.price, offer.title, offer.platform))
+    # Both extremes must come from the same ordering. An offer with an
+    # unparseable pack sorts last, so it must never win "costliest" when a
+    # unit rate is available.
+    comparable = [offer for offer in offers if offer.unit_price_value is not None]
+    costliest = comparable[-1] if comparable else offers[-1]
 
     pack_size = next((offer.pack_size for offer in offers if offer.pack_size), None)
     unit_basis = next(
         (offer.unit_basis for offer in offers if offer.unit_basis is not None), None
     )
 
+    # Prices are compared at the unit-rate extremes because group packs differ
+    # by up to 5%, so a sticker comparison could contradict the ranking.
     difference = costliest.price - cheapest.price
-    saving_pct = (
-        round(difference / costliest.price * 100, 1) if costliest.price > 0 else 0.0
-    )
+    if (
+        cheapest.unit_price_value is not None
+        and costliest.unit_price_value is not None
+        and cheapest.unit_basis == costliest.unit_basis
+        and costliest.unit_price_value > 0
+    ):
+        saving_pct = (
+            costliest.unit_price_value - cheapest.unit_price_value
+        ) / costliest.unit_price_value * 100
+    else:
+        saving_pct = difference / costliest.price * 100 if costliest.price > 0 else 0.0
+    saving_pct = max(0.0, round(saving_pct, 1))
 
     title = _pick_title(offers, _group_brand(offers))
     base_key = _slug(_normalize_title(title))
@@ -363,7 +375,7 @@ def _build_group(cluster: _Cluster) -> ProductGroup:
         offers=offers,
         cheapest=cheapest,
         costliest=costliest,
-        spread=round(difference, 2),
+        spread=max(0.0, round(difference, 2)),
         platform_count=len(offers),
         saving_pct=saving_pct,
     )
@@ -423,6 +435,8 @@ def group_offers(items: Iterable[PlatformResult | Offer]) -> list[ProductGroup]:
             )
         else:
             best.offers.append(offer)
+            # Union seen variants: subset checks vs a stale seed let siblings accumulate.
+            best.variants = best.variants | prepared.variants
             # An unparsed representative adopts the parsed pack so later offers
             # of a different size are not merged into this group.
             if best.bucket[0] == "raw" and bucket[0] == "pack":

@@ -1,7 +1,9 @@
 import asyncio
+import json
 import logging
 import threading
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -9,8 +11,11 @@ from fastapi.testclient import TestClient
 
 from app import main
 from app.core.config import Settings
+from app.core.errors import ProviderError
 from app.models.search import Location, PlatformResult
+from app.providers import instamart as instamart_module
 from app.providers.base import BaseProvider
+from app.providers.instamart import InstamartProvider
 
 
 class _StubEngine:
@@ -254,3 +259,139 @@ async def test_initial_warm_up_cancels_during_backoff(
 
     assert time.perf_counter() - started < 1.0
     assert task.cancelled()
+
+
+_FIXTURES = Path(__file__).parent / "fixtures"
+_COLD_PAYLOAD = {"data": {"cards": []}}
+_WARM_PAYLOAD = json.loads(
+    (_FIXTURES / "instamart_milk.json").read_text(encoding="utf-8")
+)
+
+
+class _FakeInstamartPage:
+    def __init__(self) -> None:
+        self.goto_urls: list[str] = []
+        self.wait_calls = 0
+        self.close_calls = 0
+
+    async def goto(self, url: str, **kwargs) -> None:
+        self.goto_urls.append(url)
+
+    async def inner_text(self, selector: str) -> str:
+        # No WAF marker text: the instamart challenge is invisible.
+        return ""
+
+    def locator(self, selector: str) -> SimpleNamespace:
+        async def count() -> int:
+            return 0
+
+        return SimpleNamespace(count=count)
+
+    async def wait_for_timeout(self, milliseconds: int) -> None:
+        self.wait_calls += 1
+        await asyncio.sleep(0)
+
+    async def close(self) -> None:
+        self.close_calls += 1
+
+
+class _FakeInstamartContext:
+    def __init__(self, page: _FakeInstamartPage) -> None:
+        self.page = page
+        self.close_calls = 0
+
+    async def new_page(self) -> _FakeInstamartPage:
+        return self.page
+
+    async def close(self) -> None:
+        self.close_calls += 1
+
+
+class _FakeInstamartBrowser:
+    def __init__(
+        self,
+        payloads: list[dict],
+        *,
+        page: _FakeInstamartPage | None = None,
+        error: Exception | None = None,
+    ) -> None:
+        self.page = page if page is not None else _FakeInstamartPage()
+        self.context = _FakeInstamartContext(self.page)
+        self.payloads = payloads
+        self.error = error
+        self.profile_names: list[str] = []
+        self.fetch_calls = 0
+
+    async def profile_context(self, name: str) -> _FakeInstamartContext:
+        self.profile_names.append(name)
+        return self.context
+
+    async def fetch_json_in_page(
+        self,
+        page,
+        url: str,
+        method: str = "GET",
+        headers=None,
+        body=None,
+    ):
+        self.fetch_calls += 1
+        if self.error is not None:
+            raise self.error
+        # Repeat the last payload once the sequence is exhausted.
+        return self.payloads[min(self.fetch_calls - 1, len(self.payloads) - 1)]
+
+
+async def test_warm_up_turns_warm_only_after_payload_has_offers() -> None:
+    browser = _FakeInstamartBrowser([_COLD_PAYLOAD, _WARM_PAYLOAD])
+    provider = InstamartProvider(browser)
+
+    assert await provider.warm_up() is True
+    assert browser.fetch_calls == 2
+
+
+async def test_warm_up_gives_up_when_payload_never_has_offers(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    page = _FakeInstamartPage()
+
+    async def _noop_wait(milliseconds: int) -> None:
+        return None
+
+    monkeypatch.setattr(page, "wait_for_timeout", _noop_wait)
+    monkeypatch.setattr(instamart_module, "_WARM_UP_BUDGET", 0.05)
+    browser = _FakeInstamartBrowser([_COLD_PAYLOAD], page=page)
+    provider = InstamartProvider(browser)
+
+    started = time.perf_counter()
+    assert await provider.warm_up() is False
+    elapsed = time.perf_counter() - started
+
+    assert elapsed < 0.5
+    assert browser.fetch_calls > 1
+
+
+async def test_warm_up_absorbs_probe_errors(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(instamart_module, "_WARM_UP_BUDGET", 0.05)
+    browser = _FakeInstamartBrowser([], error=RuntimeError("probe exploded"))
+    provider = InstamartProvider(browser)
+
+    assert await provider.warm_up() is False
+    assert browser.fetch_calls > 0
+
+
+async def test_warm_up_closes_only_the_page(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(instamart_module, "_WARM_UP_BUDGET", 0.05)
+    warm_browser = _FakeInstamartBrowser([_COLD_PAYLOAD, _WARM_PAYLOAD])
+    cold_browser = _FakeInstamartBrowser([_COLD_PAYLOAD])
+
+    assert await InstamartProvider(warm_browser).warm_up() is True
+    assert await InstamartProvider(cold_browser).warm_up() is False
+
+    for browser in (warm_browser, cold_browser):
+        assert browser.profile_names == ["swiggy"]
+        assert browser.page.close_calls == 1
+        assert browser.context.close_calls == 0

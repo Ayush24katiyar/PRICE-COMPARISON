@@ -8,12 +8,16 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    default_lat: float = 28.6139
-    default_lng: float = 77.2090
+    default_lat: float = 28.5506021
+    default_lng: float = 77.3505128
     cache_ttl: int = 120
-    provider_timeout: float = 25.0
-    # Persistent contexts make warm platform calls ~5-8s; 20s is headroom,
-    # not the mechanism that makes them fit.
+    # Per-provider timeout must fire before the overall search deadline, or a
+    # slow platform surfaces as "search deadline exceeded" and the breaker
+    # never records a real timeout. Warm runs measured 1.6-11.6s, so 17s is
+    # headroom below the 20s deadline rather than the mechanism that makes
+    # them fit.
+    provider_timeout: float = 17.0
+    # Wraps the whole provider gather; must stay above provider_timeout.
     search_deadline: float = 20.0
     breaker_threshold: int = 3
     breaker_cooldown: float = 120.0

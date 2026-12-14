@@ -23,6 +23,7 @@ IMAGE_PREFIX = (
     "fl_lossy,f_auto,q_auto,h_544,w_504/"
 )
 _CHALLENGE_MARKERS = ("we'll be back shortly", "try again")
+_WARM_UP_BUDGET = 30.0
 
 
 def _to_float(value: Any) -> float | None:
@@ -213,11 +214,21 @@ class InstamartProvider(BaseProvider):
                 timeout=30000,
             )
 
-            deadline = time.monotonic() + 30.0
+            # The WAF challenge is invisible (no marker text), so absence of a
+            # dialog proves nothing; only a payload that parses to offers does.
+            deadline = time.monotonic() + _WARM_UP_BUDGET
             while time.monotonic() < deadline:
-                if not await _challenge_visible(page):
-                    warm = True
-                    break
+                try:
+                    if not await _challenge_visible(page):
+                        payload = await self._fetch_payload(page, "milk")
+                        if isinstance(payload, dict) and parse_search_response(payload):
+                            warm = True
+                            break
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    # A failed probe just means the challenge is still up.
+                    logger.debug("instamart warm-up probe failed", exc_info=True)
                 await page.wait_for_timeout(1000)
         except asyncio.CancelledError:
             raise

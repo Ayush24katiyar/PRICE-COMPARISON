@@ -8,6 +8,7 @@ import PlatformSection from "@/components/PlatformSection";
 import ProductGroupCard from "@/components/ProductGroupCard";
 import ResultControls from "@/components/ResultControls";
 import SearchBar from "@/components/SearchBar";
+import WarmingNotice from "@/components/WarmingNotice";
 import { lookupPincode, searchOffers, searchPlacesServer } from "@/lib/api";
 import {
   PLATFORM_FILTERS,
@@ -265,7 +266,15 @@ async function SearchResults({ searchParams }: SearchPageProps) {
   const wasCorrected = corrected !== data.query.trim();
   const fetchedAt = formatFetchedAt(data.fetched_at);
   const platformNames = displayNamesFor(data.results);
-  const failedPlatforms = data.results.filter((result) => result.status !== "ok");
+  const warmingPlatforms = data.results.filter(
+    (result) => result.status === "warming",
+  );
+  const failedPlatforms = data.results.filter(
+    (result) => result.status !== "ok" && result.status !== "warming",
+  );
+  const allWarming =
+    data.results.length > 0 &&
+    data.results.every((result) => result.status === "warming");
 
   const sort = parseSort(firstValue(params.sort));
   const view = parseView(firstValue(params.view));
@@ -338,6 +347,13 @@ async function SearchResults({ searchParams }: SearchPageProps) {
         </ul>
       ) : null}
 
+      {warmingPlatforms.length > 0 ? (
+        <WarmingNotice
+          platforms={warmingPlatforms.map((result) => result.display_name)}
+          retryHref={retryHref}
+        />
+      ) : null}
+
       {hasGroups ? (
         <>
           <div className="mt-4">
@@ -384,6 +400,8 @@ async function SearchResults({ searchParams }: SearchPageProps) {
             />
           )}
         </>
+      ) : allWarming ? (
+        <StartupPanel />
       ) : (
         <>
           <p className="mt-4 rounded-lg border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
@@ -467,6 +485,20 @@ function EmptyState({ retryHref }: { retryHref: string }) {
       <div className="mt-5 flex justify-center">
         <ExampleChips label="Popular searches" />
       </div>
+    </div>
+  );
+}
+
+function StartupPanel() {
+  return (
+    <div className="mt-4 rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-900/40">
+      <h2 className="text-xl font-semibold">The price service is starting up</h2>
+      <p className="mx-auto mt-1.5 max-w-prose text-sm text-zinc-600 dark:text-zinc-400">
+        Every store is still warming up its session, so none were queried for
+        this search. The first search after a restart can take up to about two
+        minutes. Nothing is estimated, and this page updates by itself when the
+        stores are ready.
+      </p>
     </div>
   );
 }

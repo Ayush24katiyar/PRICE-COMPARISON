@@ -22,9 +22,14 @@ host. The named volume `browser-profiles` is mounted at `/app/.browser`; it
 holds the Playwright persistent profiles (Swiggy's WAF token lives there), so
 it must survive restarts and deployments.
 
-Compose defines a `healthcheck` that polls `/api/v1/health` with `urllib` (the
-image has no curl), so orchestrators can gate traffic until the API answers.
-That endpoint also reports each provider's circuit-breaker state.
+Compose defines a `healthcheck` that polls `/api/v1/ready` with `urllib` (the
+image has no curl), so orchestrators only send traffic once every adapter has
+finished its first warm-up. `/api/v1/health` is liveness: it returns 200 as soon
+as the process is up. `/api/v1/ready` is readiness: it returns 503 with a
+`Retry-After` header until warm-up completes. A cold start can take up to ~2
+minutes; searches made during that window return partial results with
+`status: "warming"` for the platforms still starting. The healthcheck's
+`start_period` allows for that window instead of flapping unhealthy mid-warm.
 
 Hosting options:
 

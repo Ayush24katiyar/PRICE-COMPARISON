@@ -1,4 +1,9 @@
-export type PlatformStatus = "ok" | "unavailable" | "error" | "timeout";
+export type PlatformStatus =
+  | "ok"
+  | "warming"
+  | "unavailable"
+  | "error"
+  | "timeout";
 
 export interface Offer {
   platform: string;
@@ -48,6 +53,8 @@ export interface SearchResponse {
   results: PlatformResult[];
   cheapest: Offer | null;
   groups?: ProductGroup[];
+  warming?: string[] | null;
+  default_location_used?: boolean | null;
   fetched_at: string;
 }
 

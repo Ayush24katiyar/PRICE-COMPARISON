@@ -226,6 +226,6 @@ async def test_warm_up_swallows_navigation_error(
     assert browser.context.pages[0].closed is True
 
 
-def test_deadline_raised_but_provider_timeout_unchanged() -> None:
+def test_deadline_raised_but_provider_timeout_still_lower() -> None:
     assert Settings.model_fields["search_deadline"].default == 20.0
-    assert Settings.model_fields["provider_timeout"].default == 25.0
+    assert Settings.model_fields["provider_timeout"].default == 17.0

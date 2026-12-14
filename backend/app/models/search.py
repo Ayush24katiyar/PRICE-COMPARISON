@@ -5,8 +5,8 @@ from pydantic import BaseModel, Field
 
 
 class Location(BaseModel):
-    lat: float
-    lng: float
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
 
 
 class Offer(BaseModel):
@@ -27,7 +27,7 @@ class Offer(BaseModel):
 class PlatformResult(BaseModel):
     platform: str
     display_name: str
-    status: Literal["ok", "unavailable", "error", "timeout"]
+    status: Literal["ok", "unavailable", "error", "timeout", "warming"]
     offers: list[Offer] = Field(default_factory=list)
     latency_ms: int
     error: str | None = None
@@ -53,4 +53,8 @@ class SearchResponse(BaseModel):
     results: list[PlatformResult] = Field(default_factory=list)
     cheapest: Offer | None = None
     groups: list[ProductGroup] = Field(default_factory=list)
+    warming: list[str] = Field(default_factory=list)
+    # True when the caller supplied neither coordinates nor a PIN, so the
+    # documented example location was used.
+    default_location_used: bool = False
     fetched_at: datetime

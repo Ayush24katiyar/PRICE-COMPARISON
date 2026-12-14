@@ -1,8 +1,10 @@
 from types import SimpleNamespace
 
+from app.core.config import Settings
 from app.models.search import Location, Offer, PlatformResult
 from app.providers.base import BaseProvider
 from app.services import orchestrator
+from app.services.cache import TTLMemoryCache
 
 
 def _offer(
@@ -30,6 +32,54 @@ def _result(offers: list[Offer]) -> PlatformResult:
         offers=offers,
         latency_ms=1,
     )
+
+
+class _CountingProvider(BaseProvider):
+    def __init__(self, name: str, status: str) -> None:
+        super().__init__(SimpleNamespace(available=True))
+        self.name = name
+        self.display_name = name.title()
+        self.status = status
+        self.calls = 0
+
+    async def search(self, query: str, location: Location) -> PlatformResult:
+        self.calls += 1
+        return PlatformResult(
+            platform=self.name,
+            display_name=self.display_name,
+            status=self.status,
+            offers=[],
+            latency_ms=1,
+            error=None if self.status == "ok" else "boom",
+        )
+
+
+LOCATION = Location(lat=28.6139, lng=77.2090)
+
+
+async def test_failures_are_not_cached() -> None:
+    provider = _CountingProvider("cache-error", "error")
+    cache = TTLMemoryCache()
+
+    await orchestrator.search("milk", LOCATION, providers=[provider], cache=cache)
+    await orchestrator.search("milk", LOCATION, providers=[provider], cache=cache)
+
+    assert provider.calls == 2
+
+
+async def test_empty_ok_results_are_cached() -> None:
+    provider = _CountingProvider("cache-ok", "ok")
+    cache = TTLMemoryCache()
+
+    await orchestrator.search("milk", LOCATION, providers=[provider], cache=cache)
+    await orchestrator.search("milk", LOCATION, providers=[provider], cache=cache)
+
+    assert provider.calls == 1
+
+
+def test_provider_timeout_fires_before_search_deadline() -> None:
+    settings = Settings()
+    assert settings.provider_timeout < settings.search_deadline
 
 
 class _FakeProvider(BaseProvider):

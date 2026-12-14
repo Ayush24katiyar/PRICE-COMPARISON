@@ -1,6 +1,7 @@
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Request
+from pydantic import ValidationError
 
 from app.core.config import get_settings
 from app.models.search import Location, SearchResponse
@@ -41,8 +42,19 @@ async def search(
         # half from the defaults would shop the wrong store.
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
-    location = Location(lat=resolved_lat, lng=resolved_lng)
+    try:
+        location = Location(lat=resolved_lat, lng=resolved_lng)
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    # The resolved coords fall back to the settings defaults in exactly the
+    # case where the caller supplied neither a PIN nor coordinates.
+    default_location_used = pincode is None and lat is None
     cache = getattr(request.app.state, "cache", None)
-    response = await orchestrator.search(q, location, cache=cache)
+    readiness = getattr(request.app.state, "readiness", None)
+    skip_providers = set(readiness.pending) if readiness is not None else None
+    response = await orchestrator.search(
+        q, location, cache=cache, skip_providers=skip_providers
+    )
+    response.default_location_used = default_location_used
     response.groups = group_offers(response.results)
     return response

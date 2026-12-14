@@ -303,7 +303,10 @@ async def _search_provider(
 
             if not future.done():
                 future.set_result(result)
-            await _cache_set(cache, key, result, settings.cache_ttl)
+            # Failures are never cached so a transient error cannot masquerade
+            # as a fresh measurement until the TTL expires.
+            if result.status == "ok":
+                await _cache_set(cache, key, result, settings.cache_ttl)
             return result
     except BaseException as exc:
         if not future.done():
@@ -344,10 +347,12 @@ async def search(
     providers: list[BaseProvider] | None = None,
     cache: TTLMemoryCache | None = None,
     settings: Settings | None = None,
+    skip_providers: set[str] | None = None,
 ) -> SearchResponse:
     """Query every registered provider in parallel and normalize the response."""
     settings = settings or get_settings()
     active_providers = registry.PROVIDERS if providers is None else providers
+    skipped = skip_providers or set()
 
     normalized = normalize(query)
     corrected, changed = correct(normalized)
@@ -355,6 +360,14 @@ async def search(
     # Adapters get the user's own text untouched unless we corrected a typo:
     # "millk" is searched as "milk", but "Amul Butter" keeps its original form.
     effective_query = corrected if changed else query.strip()
+
+    # Do not even dispatch a platform whose session has never warmed.
+    dispatched = [
+        provider for provider in active_providers if provider.name not in skipped
+    ]
+    warming = [
+        provider.name for provider in active_providers if provider.name in skipped
+    ]
 
     tasks = [
         asyncio.create_task(
@@ -368,11 +381,11 @@ async def search(
                 cache_query=normalized,
             )
         )
-        for provider in active_providers
+        for provider in dispatched
     ]
 
     if not tasks:
-        results: list[PlatformResult] = []
+        dispatched_results: list[PlatformResult] = []
     else:
         try:
             gathered = await asyncio.wait_for(
@@ -388,13 +401,13 @@ async def search(
             # Their shielded finally blocks still run their page/context cleanup.
             for task in tasks:
                 task.cancel()
-            results = _deadline_results(active_providers, tasks)
+            dispatched_results = _deadline_results(dispatched, tasks)
             await asyncio.gather(*tasks, return_exceptions=True)
         else:
-            results = []
-            for provider, item in zip(active_providers, gathered):
+            dispatched_results = []
+            for provider, item in zip(dispatched, gathered):
                 if isinstance(item, BaseException):
-                    results.append(
+                    dispatched_results.append(
                         _result(
                             provider,
                             "error",
@@ -402,7 +415,24 @@ async def search(
                         )
                     )
                 else:
-                    results.append(item)
+                    dispatched_results.append(item)
+
+    by_name = {
+        provider.name: result
+        for provider, result in zip(dispatched, dispatched_results)
+    }
+    results: list[PlatformResult] = []
+    for provider in active_providers:
+        if provider.name in skipped:
+            results.append(
+                _result(
+                    provider,
+                    "warming",
+                    "platform session is still starting",
+                )
+            )
+        else:
+            results.append(by_name[provider.name])
 
     return SearchResponse(
         query=normalized,
@@ -410,5 +440,6 @@ async def search(
         location=location,
         results=results,
         cheapest=_pick_cheapest(results),
+        warming=warming,
         fetched_at=datetime.now(timezone.utc),
     )

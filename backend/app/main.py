@@ -11,6 +11,7 @@ from app.db.sqlite import init_db
 from app.providers import registry
 from app.routers import health, location, search
 from app.services.cache import TTLMemoryCache
+from app.services.readiness import Readiness
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +20,7 @@ _WARMUP_LOCK = asyncio.Lock()
 _WARMUP_RETRY_DELAY = 30.0
 
 
-async def _warm_up_with_retry(provider) -> None:
+async def _warm_up_with_retry(provider, readiness=None) -> None:
     for attempt in range(1, 4):
         try:
             result = await provider.warm_up()
@@ -30,27 +31,40 @@ async def _warm_up_with_retry(provider) -> None:
             result = False
 
         if result is None or result is True:
+            if readiness is not None:
+                readiness.mark(provider.name, "ready")
             logger.info(
-                "warm-up succeeded for %s on attempt %d", provider.name, attempt
+                "warm-up succeeded for %s on attempt %d; state=ready",
+                provider.name,
+                attempt,
             )
             return
         if attempt < 3:
             await asyncio.sleep(_WARMUP_RETRY_DELAY)
 
-    logger.warning("warm-up did not succeed for %s after 3 attempts", provider.name)
+    if readiness is not None:
+        readiness.mark(provider.name, "failed")
+    logger.warning(
+        "warm-up did not succeed for %s after 3 attempts; state=failed",
+        provider.name,
+    )
 
 
-async def _initial_warm_up(providers) -> None:
+async def _initial_warm_up(providers, readiness=None) -> None:
     if _WARMUP_LOCK.locked():
         logger.debug("initial warm-up skipped; another warm-up is running")
         return
 
     async with _WARMUP_LOCK:
-        for provider in providers:
-            await _warm_up_with_retry(provider)
+        tasks = [
+            asyncio.create_task(_warm_up_with_retry(provider, readiness))
+            for provider in providers
+        ]
+        if tasks:
+            await asyncio.gather(*tasks)
 
 
-async def _warm_up_once(providers) -> bool:
+async def _warm_up_once(providers, readiness=None) -> bool:
     """Run one warm-up pass, or return False if one is already in progress."""
     if _WARMUP_LOCK.locked():
         logger.debug("warm-up tick skipped; previous warm-up is still running")
@@ -59,18 +73,24 @@ async def _warm_up_once(providers) -> bool:
     async with _WARMUP_LOCK:
         for provider in providers:
             try:
-                await provider.warm_up()
+                result = await provider.warm_up()
             except asyncio.CancelledError:
                 raise
             except Exception:
                 logger.exception("warm-up failed for %s", provider.name)
+                result = False
+            if readiness is not None:
+                readiness.mark(
+                    provider.name,
+                    "ready" if result is None or result is True else "failed",
+                )
     return True
 
 
-async def _periodic_warm_up(providers, interval: float) -> None:
+async def _periodic_warm_up(providers, readiness, interval: float) -> None:
     while True:
         await asyncio.sleep(interval)
-        await _warm_up_once(providers)
+        await _warm_up_once(providers, readiness)
 
 
 @asynccontextmanager
@@ -92,18 +112,25 @@ async def lifespan(app: FastAPI):
     app.state.warmup_loop_task = None
     registry.configure(engine)
 
+    providers = list(registry.PROVIDERS)
+    readiness = Readiness([provider.name for provider in providers])
+    app.state.readiness = readiness
+
     await engine.start()
 
     if not engine.available:
-        logger.warning("browser engine unavailable; skipping provider warm-up")
+        for name in readiness.snapshot():
+            readiness.mark(name, "failed")
+        logger.warning(
+            "browser engine unavailable; marking providers failed and skipping warm-up"
+        )
     else:
-        providers = list(registry.PROVIDERS)
         app.state.warmup_task = asyncio.create_task(
-            _initial_warm_up(providers), name="provider-warmup"
+            _initial_warm_up(providers, readiness), name="provider-warmup"
         )
         if settings.warmup_interval > 0:
             app.state.warmup_loop_task = asyncio.create_task(
-                _periodic_warm_up(providers, settings.warmup_interval),
+                _periodic_warm_up(providers, readiness, settings.warmup_interval),
                 name="provider-warmup-loop",
             )
 

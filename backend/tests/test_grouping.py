@@ -155,6 +155,57 @@ def test_spread_saving_math_and_deterministic_ordering() -> None:
     ]
 
 
+def test_spread_uses_unit_rate_extremes_not_sticker_order() -> None:
+    offers = [
+        _offer("blinkit", "Amul Taaza Toned Milk 480 ml", 30.0, "480 ml"),
+        _offer("zepto", "Amul Taaza Toned Milk 500 ml", 31.2, "500 ml"),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 1
+    grouped = groups[0]
+    # Sticker price says blinkit is cheapest, but ₹30/480ml is a worse rate
+    # than ₹31.20/500ml, so both extremes must come from the unit ordering.
+    assert grouped.cheapest.platform == "zepto"
+    assert grouped.costliest.platform == "blinkit"
+    assert grouped.cheapest.unit_price_value == pytest.approx(62.4)
+    assert grouped.costliest.unit_price_value == pytest.approx(62.5)
+    assert grouped.saving_pct > 0
+    assert grouped.spread >= 0
+
+
+def test_unparseable_pack_never_becomes_costliest() -> None:
+    offers = [
+        _offer("blinkit", "Amul Cow Milk", 99.0, None),
+        _offer("zepto", "Amul Cow Milk 500 ml", 30.0, "500 ml"),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 1
+    grouped = groups[0]
+    assert grouped.cheapest.platform == "zepto"
+    assert grouped.costliest.platform == "zepto"
+    assert grouped.costliest.price == 30.0
+
+
+def test_duplicate_platform_prefers_better_unit_rate_over_sticker_price() -> None:
+    offers = [
+        _offer("blinkit", "Amul Taaza Toned Milk 480 ml", 30.0, "480 ml"),
+        _offer("blinkit", "Amul Taaza Toned Milk 500 ml", 31.2, "500 ml"),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 1
+    grouped = groups[0]
+    assert grouped.platform_count == 1
+    assert len(grouped.offers) == 1
+    assert grouped.offers[0].pack_size == "500 ml"
+    assert grouped.offers[0].price == pytest.approx(31.2)
+
+
 def test_unparsable_packs_only_merge_on_exact_normalized_title() -> None:
     offers = [
         _offer("blinkit", "Amul Taaza Toned Milk", 30, None),
@@ -230,6 +281,77 @@ def test_variant_subset_still_merges() -> None:
 
     assert len(groups) == 1
     assert groups[0].platform_count == 2
+
+
+def test_sibling_variants_do_not_accumulate_in_one_group() -> None:
+    # Platforms put processing (sorted-by-platform) order as Taaza, Taaza
+    # Toned, Taaza Gold: blinkit < instamart < zepto.
+    offers = [
+        _offer("blinkit", "Amul Taaza Milk 500 ml", 30),
+        _offer("instamart", "Amul Taaza Toned Milk 500 ml", 28),
+        _offer("zepto", "Amul Taaza Gold Milk 500 ml", 35),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 2
+    assert {
+        frozenset(offer.title for offer in group.offers) for group in groups
+    } == {
+        frozenset(
+            {"Amul Taaza Milk 500 ml", "Amul Taaza Toned Milk 500 ml"}
+        ),
+        frozenset({"Amul Taaza Gold Milk 500 ml"}),
+    }
+
+
+def test_sibling_variants_reversed_input_gives_same_groups() -> None:
+    offers = [
+        _offer("blinkit", "Amul Taaza Milk 500 ml", 30),
+        _offer("instamart", "Amul Taaza Toned Milk 500 ml", 28),
+        _offer("zepto", "Amul Taaza Gold Milk 500 ml", 35),
+    ]
+
+    groups = group_offers([offers[2], offers[1], offers[0]])
+
+    assert len(groups) == 2
+    assert {
+        frozenset(offer.title for offer in group.offers) for group in groups
+    } == {
+        frozenset(
+            {"Amul Taaza Milk 500 ml", "Amul Taaza Toned Milk 500 ml"}
+        ),
+        frozenset({"Amul Taaza Gold Milk 500 ml"}),
+    }
+
+
+def test_taaza_merges_with_taaza_toned_subset() -> None:
+    offers = [
+        _offer("blinkit", "Amul Taaza Milk 500 ml", 30),
+        _offer("instamart", "Amul Taaza Toned Milk 500 ml", 28),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 1
+    assert groups[0].platform_count == 2
+    assert {offer.title for offer in groups[0].offers} == {
+        "Amul Taaza Milk 500 ml",
+        "Amul Taaza Toned Milk 500 ml",
+    }
+
+
+def test_different_brands_same_pack_do_not_merge() -> None:
+    offers = [
+        _offer("blinkit", "Amul Taaza Milk 500 ml", 30),
+        _offer("zepto", "Delite Taaza Milk 500 ml", 28),
+    ]
+
+    groups = group_offers(offers)
+
+    assert len(groups) == 2
+    for group in groups:
+        assert group.platform_count == 1
 
 
 def test_heritage_special_and_toned_separate_on_pack() -> None:
