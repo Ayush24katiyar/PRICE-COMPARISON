@@ -1,3 +1,4 @@
+import asyncio
 from types import SimpleNamespace
 
 from app.core.config import Settings
@@ -162,3 +163,91 @@ def test_pack_size_fallback_uses_price_when_nothing_parses() -> None:
 
     assert cheapest is not None
     assert cheapest.price == 10.0
+
+
+class _DelayedProvider(BaseProvider):
+    def __init__(self, name: str, delay: float) -> None:
+        super().__init__(SimpleNamespace(available=True))
+        self.name = name
+        self.display_name = name.title()
+        self.delay = delay
+        self.calls = 0
+
+    async def search(self, query: str, location: Location) -> PlatformResult:
+        self.calls += 1
+        if self.delay:
+            await asyncio.sleep(self.delay)
+        offer = _offer(1)
+        offer.platform = self.name
+        return PlatformResult(
+            platform=self.name,
+            display_name=self.display_name,
+            status="ok",
+            offers=[offer],
+            latency_ms=1,
+        )
+
+
+async def test_cold_provider_cut_at_cold_timeout_warm_provider_allowed() -> None:
+    orchestrator.reset_ever_ok_for_tests()
+    cold = _DelayedProvider("cold-slow", delay=1.0)
+    warm = _DelayedProvider("warm-slow", delay=0.25)
+    # Listed as cold too, but it has already succeeded once since boot, so
+    # it keeps the normal budget: 0.25s exceeds the 0.1s cold budget yet
+    # must still return its offers.
+    orchestrator._EVER_OK.add("warm-slow")
+    settings = Settings(
+        cold_provider_timeout=0.1,
+        provider_timeout=2.0,
+        search_deadline=5.0,
+    )
+
+    response = await orchestrator.search(
+        "milk",
+        LOCATION,
+        providers=[cold, warm],
+        settings=settings,
+        cold_providers={"cold-slow", "warm-slow"},
+    )
+
+    by_name = {result.platform: result for result in response.results}
+    assert by_name["cold-slow"].status == "timeout"
+    assert "0.1s" in (by_name["cold-slow"].error or "")
+    assert by_name["warm-slow"].status == "ok"
+    assert by_name["warm-slow"].offers
+
+
+async def test_provider_uses_normal_budget_after_first_success() -> None:
+    orchestrator.reset_ever_ok_for_tests()
+    provider = _DelayedProvider("cold-then-warm", delay=0.0)
+    settings = Settings(
+        cold_provider_timeout=0.1,
+        provider_timeout=2.0,
+        search_deadline=5.0,
+    )
+
+    first = await orchestrator.search(
+        "milk",
+        LOCATION,
+        providers=[provider],
+        settings=settings,
+        cold_providers={"cold-then-warm"},
+    )
+    assert first.results[0].status == "ok"
+    assert first.results[0].offers
+    assert "cold-then-warm" in orchestrator._EVER_OK
+
+    # Slower than the cold budget but well inside provider_timeout: only
+    # passes if the second call used the normal budget.
+    provider.delay = 0.25
+    second = await orchestrator.search(
+        "milk",
+        LOCATION,
+        providers=[provider],
+        settings=settings,
+        cold_providers={"cold-then-warm"},
+    )
+
+    assert provider.calls == 2
+    assert second.results[0].status == "ok"
+    assert second.results[0].offers

@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     # headroom below the 20s deadline rather than the mechanism that makes
     # them fit.
     provider_timeout: float = 17.0
+    # A platform that has never completed a search since boot gets a short budget so one blocked platform cannot dominate the response; once it succeeds it uses provider_timeout.
+    cold_provider_timeout: float = 6.0
     # Wraps the whole provider gather; must stay above provider_timeout.
     search_deadline: float = 20.0
     breaker_threshold: int = 3

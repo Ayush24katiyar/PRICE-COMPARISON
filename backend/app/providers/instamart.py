@@ -23,7 +23,6 @@ IMAGE_PREFIX = (
     "fl_lossy,f_auto,q_auto,h_544,w_504/"
 )
 _CHALLENGE_MARKERS = ("we'll be back shortly", "try again")
-_WARM_UP_BUDGET = 30.0
 
 
 def _to_float(value: Any) -> float | None:
@@ -197,61 +196,6 @@ async def _challenge_visible(page: Page) -> bool:
 class InstamartProvider(BaseProvider):
     name = "instamart"
     display_name = "Swiggy Instamart"
-
-    async def warm_up(self) -> bool:
-        """Clear the WAF challenge on the persistent profile before a real search."""
-        started = time.perf_counter()
-        warm = False
-        error: str | None = None
-        page: Page | None = None
-
-        try:
-            context = await self.browser.profile_context("swiggy")
-            page = await context.new_page()
-            await page.goto(
-                "https://www.swiggy.com/instamart/search?query=milk",
-                wait_until="domcontentloaded",
-                timeout=30000,
-            )
-
-            # The WAF challenge is invisible (no marker text), so absence of a
-            # dialog proves nothing; only a payload that parses to offers does.
-            deadline = time.monotonic() + _WARM_UP_BUDGET
-            while time.monotonic() < deadline:
-                try:
-                    if not await _challenge_visible(page):
-                        payload = await self._fetch_payload(page, "milk")
-                        if isinstance(payload, dict) and parse_search_response(payload):
-                            warm = True
-                            break
-                except asyncio.CancelledError:
-                    raise
-                except Exception:
-                    # A failed probe just means the challenge is still up.
-                    logger.debug("instamart warm-up probe failed", exc_info=True)
-                await page.wait_for_timeout(1000)
-        except asyncio.CancelledError:
-            raise
-        except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
-        finally:
-            if page is not None:
-                # The context is shared and owned by BrowserEngine; never close
-                # it here, and keep the page close cancellation-safe.
-                try:
-                    await asyncio.shield(page.close())
-                except Exception:
-                    logger.warning(
-                        "failed to close instamart warm-up page", exc_info=True
-                    )
-
-            logger.info(
-                "instamart warm-up %s in %d ms%s",
-                "warm" if warm else "not warm",
-                int((time.perf_counter() - started) * 1000),
-                f" ({error})" if error else "",
-            )
-        return warm
 
     async def _fetch_payload(self, page: Page, query: str) -> Any:
         return await self.browser.fetch_json_in_page(

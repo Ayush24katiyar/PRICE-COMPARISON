@@ -95,42 +95,6 @@ class BlinkitProvider(BaseProvider):
     name = "blinkit"
     display_name = "Blinkit"
 
-    async def warm_up(self) -> bool:
-        if not self.browser.available:
-            return False
-
-        started = time.perf_counter()
-        warm = False
-        page = None
-        error: str | None = None
-        try:
-            context = await self.browser.profile_context("blinkit")
-            page = await context.new_page()
-            await page.goto(
-                "https://blinkit.com/",
-                wait_until="domcontentloaded",
-                timeout=30000,
-            )
-            warm = True
-        except asyncio.CancelledError:
-            raise
-        except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
-        finally:
-            if page is not None:
-                try:
-                    await asyncio.shield(page.close())
-                except Exception:
-                    logger.warning(
-                        "failed to close blinkit warm-up page", exc_info=True
-                    )
-            logger.info(
-                "blinkit warm-up in %d ms%s",
-                int((time.perf_counter() - started) * 1000),
-                f" ({error})" if error else "",
-            )
-        return warm
-
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()
         context = await self.browser.profile_context("blinkit")

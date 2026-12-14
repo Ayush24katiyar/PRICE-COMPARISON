@@ -120,6 +120,10 @@ class _FakeBrowser:
 
     async def profile_context(self, name: str) -> _FakeContext:
         self.profile_names.append(name)
+        if not self.available:
+            # Mirrors BrowserEngine.profile_context, which refuses to hand
+            # out a context before the engine is up.
+            raise RuntimeError("browser unavailable")
         return self.context
 
     async def new_context(self) -> _FakeContext:
@@ -180,25 +184,28 @@ async def test_search_error_still_closes_page(
 async def test_warm_up_uses_profile_and_closes_only_page(
     name: str, provider_cls, payload: dict, home_url: str
 ) -> None:
+    # Warm-up is now the base-class probe: it runs the adapter's real
+    # search("milk", ...) against the default location, so the page it
+    # opens (and closes) is exactly the search page.
     browser = _FakeBrowser(payload)
     provider = provider_cls(browser)
 
     assert await provider.warm_up() is True
 
-    page = browser.context.pages[0]
     assert browser.profile_names == [name]
     assert browser.new_context_calls == 0
     assert browser.close_context_calls == 0
     assert browser.context.closed is False
+    assert len(browser.context.pages) == 1
+    page = browser.context.pages[0]
     assert page.closed is True
     assert page.goto_urls[0] == home_url
     if name == "zepto":
         assert page.goto_urls[1] == "https://www.zepto.com/search?query=milk"
-        assert page.wait_calls == 1
 
 
 @pytest.mark.parametrize(("name", "provider_cls", "payload", "home_url"), PROVIDER_CASES)
-async def test_warm_up_skips_when_engine_unavailable(
+async def test_warm_up_returns_false_when_engine_unavailable(
     name: str, provider_cls, payload: dict, home_url: str
 ) -> None:
     browser = _FakeBrowser(payload, available=False)
@@ -206,7 +213,10 @@ async def test_warm_up_skips_when_engine_unavailable(
 
     assert await provider.warm_up() is False
 
-    assert browser.profile_names == []
+    # The probe still goes through search(), whose profile_context call is
+    # what fails (the real BrowserEngine raises when unavailable); the
+    # failure is swallowed into False and no page is ever opened.
+    assert browser.profile_names == [name]
     assert browser.context.pages == []
 
 
@@ -229,3 +239,5 @@ async def test_warm_up_swallows_navigation_error(
 def test_deadline_raised_but_provider_timeout_still_lower() -> None:
     assert Settings.model_fields["search_deadline"].default == 20.0
     assert Settings.model_fields["provider_timeout"].default == 17.0
+    assert Settings.model_fields["cold_provider_timeout"].default == 6.0
+    assert Settings().cold_provider_timeout == 6.0

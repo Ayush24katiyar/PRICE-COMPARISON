@@ -26,9 +26,13 @@ Compose defines a `healthcheck` that polls `/api/v1/ready` with `urllib` (the
 image has no curl), so orchestrators only send traffic once every adapter has
 finished its first warm-up. `/api/v1/health` is liveness: it returns 200 as soon
 as the process is up. `/api/v1/ready` is readiness: it returns 503 with a
-`Retry-After` header until warm-up completes. A cold start can take up to ~2
-minutes; searches made during that window return partial results with
-`status: "warming"` for the platforms still starting. The healthcheck's
+`Retry-After` header until warm-up completes. Measured at boot, readiness can
+take up to about 2.5 minutes when one platform's WAF keeps rejecting the
+warm-up (three attempts with 30s backoff on that platform, while the rest were
+ready at ~8s); searches are still served normally during that window, with
+platforms still warming skipped as `status: "warming"` and partial results
+returned. Once warm-up finishes even if a platform never succeeded,
+`/api/v1/ready` reports `{"ready": true, "degraded": [...]}`. The healthcheck's
 `start_period` allows for that window instead of flapping unhealthy mid-warm.
 
 Hosting options:

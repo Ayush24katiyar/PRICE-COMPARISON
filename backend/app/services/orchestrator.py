@@ -33,6 +33,13 @@ class _BreakerState:
 
 _BREAKERS: dict[str, _BreakerState] = {}
 
+# Platforms that have returned ok-with-offers at least once since boot.
+_EVER_OK: set[str] = set()
+
+
+def reset_ever_ok_for_tests() -> None:
+    _EVER_OK.clear()
+
 
 def _semaphore(provider: BaseProvider) -> asyncio.Semaphore:
     semaphore = _SEMAPHORES.get(provider.name)
@@ -201,8 +208,10 @@ async def _search_provider(
     *,
     fallback_query: str | None = None,
     cache_query: str | None = None,
+    timeout: float | None = None,
 ) -> PlatformResult:
     started = time.perf_counter()
+    provider_timeout = settings.provider_timeout if timeout is None else timeout
 
     retry_in = _breaker_retry_seconds(provider.name)
     if retry_in is not None:
@@ -246,13 +255,13 @@ async def _search_provider(
             try:
                 result = await asyncio.wait_for(
                     provider.search(query, location),
-                    timeout=settings.provider_timeout,
+                    timeout=provider_timeout,
                 )
             except TimeoutError:
                 result = _result(
                     provider,
                     "timeout",
-                    f"provider timed out after {settings.provider_timeout:g}s",
+                    f"provider timed out after {provider_timeout:g}s",
                 )
             except ProviderError as exc:
                 result = _result(provider, "error", str(exc))
@@ -280,7 +289,7 @@ async def _search_provider(
                     try:
                         fallback = await asyncio.wait_for(
                             provider.search(fallback_query, location),
-                            timeout=settings.provider_timeout,
+                            timeout=provider_timeout,
                         )
                     except Exception:
                         logger.debug(
@@ -300,6 +309,8 @@ async def _search_provider(
             _fill_unit_prices(result)
             result.offers.sort(key=_offer_sort_key)
             _record_breaker_outcome(provider.name, result.status, settings)
+            if result.status == "ok" and result.offers:
+                _EVER_OK.add(provider.name)
 
             if not future.done():
                 future.set_result(result)
@@ -348,6 +359,7 @@ async def search(
     cache: TTLMemoryCache | None = None,
     settings: Settings | None = None,
     skip_providers: set[str] | None = None,
+    cold_providers: set[str] | None = None,
 ) -> SearchResponse:
     """Query every registered provider in parallel and normalize the response."""
     settings = settings or get_settings()
@@ -369,6 +381,7 @@ async def search(
         provider.name for provider in active_providers if provider.name in skipped
     ]
 
+    cold = cold_providers or set()
     tasks = [
         asyncio.create_task(
             _search_provider(
@@ -379,6 +392,11 @@ async def search(
                 cache,
                 fallback_query=query.strip() if changed else None,
                 cache_query=normalized,
+                timeout=(
+                    settings.cold_provider_timeout
+                    if provider.name in cold and provider.name not in _EVER_OK
+                    else settings.provider_timeout
+                ),
             )
         )
         for provider in dispatched

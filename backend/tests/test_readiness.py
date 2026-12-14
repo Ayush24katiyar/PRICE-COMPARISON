@@ -1,5 +1,6 @@
 import asyncio
 import time
+from datetime import datetime, timezone
 from types import SimpleNamespace
 
 import pytest
@@ -8,10 +9,11 @@ from fastapi.testclient import TestClient
 
 from app import main
 from app.core.config import Settings
-from app.models.search import Location, Offer, PlatformResult
+from app.models.search import Location, Offer, PlatformResult, SearchResponse
 from app.providers import registry
 from app.providers.base import BaseProvider
 from app.routers import health
+from app.routers import search as search_router
 from app.services import orchestrator
 from app.services.readiness import Readiness
 
@@ -182,6 +184,42 @@ async def test_failed_provider_is_not_skipped() -> None:
     assert provider.calls == 1
     assert response.warming == []
     assert response.results[0].status == "ok"
+
+
+def test_router_passes_failed_as_cold_and_pending_as_skipped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured: dict[str, object] = {}
+
+    async def fake_search(q, location, cache=None, skip_providers=None, cold_providers=None):
+        captured["skip_providers"] = skip_providers
+        captured["cold_providers"] = cold_providers
+        return SearchResponse(
+            query=q,
+            corrected_query=q,
+            location=location,
+            results=[],
+            fetched_at=datetime.now(timezone.utc),
+        )
+
+    monkeypatch.setattr(orchestrator, "search", fake_search)
+    readiness = Readiness(["pending-p", "failed-p", "ready-p"])
+    readiness.mark("failed-p", "failed")
+    readiness.mark("ready-p", "ready")
+
+    app = FastAPI()
+    app.include_router(search_router.router, prefix="/api/v1")
+    app.state.readiness = readiness
+
+    with TestClient(app) as client:
+        response = client.get(
+            "/api/v1/search",
+            params={"q": "milk", "lat": 28.6139, "lng": 77.2090},
+        )
+
+    assert response.status_code == 200
+    assert captured["skip_providers"] == {"pending-p"}
+    assert captured["cold_providers"] == {"failed-p"}
 
 
 def test_ready_endpoint_pending_then_ready() -> None:

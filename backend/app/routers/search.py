@@ -52,8 +52,13 @@ async def search(
     cache = getattr(request.app.state, "cache", None)
     readiness = getattr(request.app.state, "readiness", None)
     skip_providers = set(readiness.pending) if readiness is not None else None
+    cold_providers = set(readiness.failed) if readiness is not None else None
     response = await orchestrator.search(
-        q, location, cache=cache, skip_providers=skip_providers
+        q,
+        location,
+        cache=cache,
+        skip_providers=skip_providers,
+        cold_providers=cold_providers,
     )
     response.default_location_used = default_location_used
     response.groups = group_offers(response.results)

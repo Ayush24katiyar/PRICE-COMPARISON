@@ -261,47 +261,6 @@ class ZeptoProvider(BaseProvider):
             page, url, headers=_replay_headers(headers)
         )
 
-    async def warm_up(self) -> bool:
-        if not self.browser.available:
-            return False
-
-        started = time.perf_counter()
-        warm = False
-        page = None
-        error: str | None = None
-        try:
-            context = await self.browser.profile_context("zepto")
-            page = await context.new_page()
-            await page.goto(
-                HOME_URL, wait_until="domcontentloaded", timeout=45000
-            )
-            await page.goto(
-                SEARCH_PAGE_URL.format(quote("milk", safe="")),
-                wait_until="domcontentloaded",
-                timeout=45000,
-            )
-            # Give the search page's BFF headers and store context time to exist.
-            await page.wait_for_timeout(3000)
-            warm = True
-        except asyncio.CancelledError:
-            raise
-        except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
-        finally:
-            if page is not None:
-                try:
-                    await asyncio.shield(page.close())
-                except Exception:
-                    logger.warning(
-                        "failed to close zepto warm-up page", exc_info=True
-                    )
-            logger.info(
-                "zepto warm-up in %d ms%s",
-                int((time.perf_counter() - started) * 1000),
-                f" ({error})" if error else "",
-            )
-        return warm
-
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()
         context = await self.browser.profile_context("zepto")
