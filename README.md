@@ -50,8 +50,12 @@ Probed, not integrated:
 cd backend
 uv sync
 $env:PYTHONIOENCODING="utf-8"
-uv run fastapi dev app/main.py
+uv run python dev.py
 ```
+
+On Windows, plain `uv run fastapi dev` enables reload, so uvicorn uses a Selector loop
+that cannot spawn subprocesses: the API starts but every platform reports unavailable
+(`browser_available: false`). `uv run fastapi dev --no-reload` also works but without hot reload; production/Linux is unaffected.
 
 ```powershell
 cd frontend
@@ -102,6 +106,16 @@ uv run pytest -q
 
 The suite is offline: HTTP and the browser are stubbed, and fixtures are real
 payloads captured from each platform.
+
+## Deploy
+
+Backend to Render (Docker, free plan, via the root `render.yaml` Blueprint)
+and frontend to Vercel (root directory `frontend`, env `API_URL`): see
+[`backend/DEPLOY.md`](backend/DEPLOY.md). Placeholders:
+backend `https://price-comparison-api.onrender.com`, frontend
+`https://<your-app>.vercel.app`. Note the free Render plan (512 MB RAM, no
+persistent disk) will very likely be too small for Chromium — see
+DEPLOY.md for the honest limits before relying on it.
 
 ## Known limits
 

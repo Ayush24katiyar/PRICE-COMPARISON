@@ -183,6 +183,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(health.router, prefix="/api/v1")
+    app.include_router(health.root_router)
     app.include_router(search.router, prefix="/api/v1")
     app.include_router(location.router)
     return app

@@ -33,4 +33,5 @@ ENV BROWSER_CHANNEL=chromium \
 
 EXPOSE 8000
 
-CMD ["uv", "run", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Render sets PORT (usually 10000) and routes only to it; default to 8000 locally.
+CMD ["sh", "-c", "uv run uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

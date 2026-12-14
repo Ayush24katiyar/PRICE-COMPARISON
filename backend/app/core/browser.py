@@ -1,5 +1,6 @@
 import asyncio
 import logging
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,11 @@ _STEALTH_INIT_SCRIPT = """
 Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
 window.chrome = { runtime: {} };
 """
+
+# Containers give Chromium a tiny /dev/shm (64 MB) and run as a non-root
+# user, so the sandbox cannot start there; these flags are required in a
+# container and harmless outside one. Shared by both launch sites below.
+_CONTAINER_ARGS = ("--disable-dev-shm-usage", "--no-sandbox", "--disable-gpu")
 
 def _proxy_options(settings: Settings) -> dict[str, Any]:
     if settings.proxy_url:
@@ -65,9 +71,17 @@ class BrowserEngine:
     raises out of start()/stop() so a broken browser cannot take the API down.
     """
 
-    def __init__(self, settings: Settings, *, persistent_context: bool = False) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        persistent_context: bool = False,
+        playwright_factory: Callable[[], Any] | None = None,
+    ) -> None:
         self.settings = settings
         self.available = False
+        self.error: str | None = None
+        self._playwright_factory = playwright_factory
         # Reserved for profile-based warm-up. Launching is still non-persistent.
         self.persistent_context = persistent_context
         self._playwright: Playwright | None = None
@@ -83,33 +97,52 @@ class BrowserEngine:
 
             playwright: Playwright | None = None
             try:
-                playwright = await async_playwright().start()
+                factory = self._playwright_factory or async_playwright
+                playwright = await factory().start()
                 browser = await playwright.chromium.launch(
                     channel=self.settings.browser_channel,
                     headless=self.settings.headless,
                     args=[
+                        *_CONTAINER_ARGS,
                         "--disable-blink-features=AutomationControlled",
                         "--no-first-run",
                         "--window-size=1366,900",
                     ],
                     **_proxy_options(self.settings),
                 )
-            except Exception:
+            except NotImplementedError:
+                # e.g. uvicorn's Windows Selector loop under reload cannot spawn
+                # Playwright's driver process; say so plainly instead of a traceback.
+                self.available = False
+                self.error = (
+                    "event loop cannot spawn subprocesses; "
+                    "run `uv run python dev.py` or `uv run fastapi dev --no-reload`"
+                )
+                logger.warning(
+                    "browser engine disabled: event loop cannot spawn subprocesses, "
+                    "so Playwright cannot start; run `uv run python dev.py` "
+                    "or `uv run fastapi dev --no-reload`"
+                )
+            except Exception as exc:
                 logger.exception(
                     "browser engine failed to launch; providers will report unavailable"
                 )
                 self.available = False
-                if playwright is not None:
-                    try:
-                        await playwright.stop()
-                    except Exception:
-                        logger.warning("failed to stop playwright after launch error")
+                self.error = str(exc)[:300] or exc.__class__.__name__
+            else:
+                self._playwright = playwright
+                self._browser = browser
+                self.available = True
+                self.error = None
+                logger.info("browser engine started (channel=%s)", self.settings.browser_channel)
                 return
 
-            self._playwright = playwright
-            self._browser = browser
-            self.available = True
-            logger.info("browser engine started (channel=%s)", self.settings.browser_channel)
+            if playwright is not None:
+                try:
+                    await playwright.stop()
+                except Exception:
+                    logger.warning("failed to stop playwright after launch error")
+            return
 
     async def new_context(self) -> BrowserContext:
         if self._browser is None or not self.available:
@@ -164,6 +197,7 @@ class BrowserEngine:
                     permissions=["geolocation"],
                     extra_http_headers={"accept-language": "en-IN,en;q=0.9"},
                     args=[
+                        *_CONTAINER_ARGS,
                         "--disable-blink-features=AutomationControlled",
                         "--disable-features=IsolateOrigins,site-per-process",
                         "--no-first-run",

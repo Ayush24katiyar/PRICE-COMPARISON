@@ -1,15 +1,69 @@
 # Deployment
 
-Single-container backend plus a persistent volume. The frontend is separate.
+Backend on Render (Docker web service, free plan), frontend on Vercel
+(free). The repo root `render.yaml` is the Render Blueprint for the
+backend only; Vercel auto-detects the Next.js app in `frontend/`.
+
+## Backend (Render)
+
+1. In Render, create a new Blueprint (or Web Service) from this repo. It
+   reads `render.yaml`: service `price-comparison-api`, runtime `docker`,
+   plan `free`, region `singapore` (nearest to India),
+   `dockerfilePath: ./backend/Dockerfile`, `dockerContext: ./backend`,
+   `autoDeploy: true`.
+2. Render injects `PORT` (usually 10000) and routes only to that port. The
+   Dockerfile honours it via `--port ${PORT:-8000}` and defaults to 8000
+   locally.
+3. Env vars come from `render.yaml` (`BROWSER_CHANNEL=chromium`,
+   `HEADLESS=true`, `DEFAULT_LAT`/`DEFAULT_LNG`, `PYTHONIOENCODING=utf-8`).
+   `FRONTEND_ORIGINS` is `sync: false`: set it in the Render dashboard to
+   the Vercel URL (comma-separated for several) once the frontend exists,
+   then restart/redeploy the service. The default allows only
+   `http://localhost:3000`.
+
+Health checks: Render polls `healthCheckPath: /health`, which is
+**liveness** — 200 as soon as the process is up (`/api/v1/health` is the
+same). **Readiness** is `/api/v1/ready`: 503 with `Retry-After` until
+warm-up completes, then `{"ready": true, "degraded": [...]}`. Measured at
+boot, readiness can take up to about 2.5 minutes when one platform's WAF
+keeps rejecting the warm-up; searches are still served during that window,
+with platforms still warming skipped as `status: "warming"`.
+
+### Honest limits of the free plan
+
+The free plan gives 512 MB RAM and no persistent disk. Chromium plus four
+platform sessions will very likely exhaust that, so expect
+`browser_available: false` or provider failures (`degraded`) on the free
+tier — treat it as a smoke test, not a reliable deployment. Also:
+
+- **No persistent disk**: the Playwright profiles in `/app/.browser`
+  (Swiggy's WAF token lives there) are lost on restart/redeploy and must
+  re-warm from scratch.
+- **Sleep when idle**: free instances spin down, so the next visit pays a
+  cold start and a fresh warm-up.
+- **Dynamic IP / WAF blocking is likely**: a shared datacenter egress IP
+  is exactly what the platforms challenge.
+
+The real requirement is a **2 GB instance with a persistent disk**
+(volume at `/app/.browser`), and a **residential proxy** (`PROXY_URL`, see
+below) is the real fix for platform blocking — not more retries.
 
 ## Frontend (Vercel)
 
-Deploy the web app to Vercel and point it at the backend's public URL. Set
-`FRONTEND_ORIGINS` to the Vercel origin before going live (comma-separated for
-several, e.g. `https://app.example.com,http://localhost:3000`); the default
-allows only `http://localhost:3000`.
+1. Import this repo in Vercel, set the root directory to `frontend`.
+   Vercel auto-detects Next.js; no framework setting is needed.
+2. Set env `API_URL` to the Render URL (e.g.
+   `https://price-comparison-api.onrender.com` — use the actual URL from
+   the Render dashboard).
+3. Redeploy after setting/changing `API_URL` — Vercel env changes only
+   take effect on a new deployment.
 
-## Backend (Docker host with a volume)
+Order matters because of the chicken-and-egg CORS/URL pair: deploy the
+backend first, deploy the frontend with `API_URL` pointing at it, then
+set `FRONTEND_ORIGINS` on Render to the Vercel URL and redeploy the
+backend.
+
+## Local Docker (alternative)
 
 ```powershell
 cd backend
@@ -17,54 +71,42 @@ Copy-Item .env.example .env   # then edit values
 docker compose up --build
 ```
 
-The service listens on port 8000. `POST/GET` traffic is reverse-proxied by the
-host. The named volume `browser-profiles` is mounted at `/app/.browser`; it
-holds the Playwright persistent profiles (Swiggy's WAF token lives there), so
-it must survive restarts and deployments.
+The service listens on port 8000. The named volume `browser-profiles` is
+mounted at `/app/.browser`; it holds the persistent profiles and must
+survive restarts and deployments. Compose's `healthcheck` polls
+`/api/v1/ready`, so orchestrators only send traffic once warm-up settles.
+One container owns its profile directories: never run replicas sharing
+the same `.browser` volume — shard providers across containers instead.
 
-Compose defines a `healthcheck` that polls `/api/v1/ready` with `urllib` (the
-image has no curl), so orchestrators only send traffic once every adapter has
-finished its first warm-up. `/api/v1/health` is liveness: it returns 200 as soon
-as the process is up. `/api/v1/ready` is readiness: it returns 503 with a
-`Retry-After` header until warm-up completes. Measured at boot, readiness can
-take up to about 2.5 minutes when one platform's WAF keeps rejecting the
-warm-up (three attempts with 30s backoff on that platform, while the rest were
-ready at ~8s); searches are still served normally during that window, with
-platforms still warming skipped as `status: "warming"` and partial results
-returned. Once warm-up finishes even if a platform never succeeded,
-`/api/v1/ready` reports `{"ready": true, "degraded": [...]}`. The healthcheck's
-`start_period` allows for that window instead of flapping unhealthy mid-warm.
+## Local development on Windows
 
-Hosting options:
-
-- Fly.io / Railway / Render: deploy the image and mount a persistent volume at
-  `/app/.browser`.
-- Home box: run the same compose file and expose it through Cloudflare Tunnel
-  instead of opening a port.
+Run `uv run python dev.py` instead of `uv run fastapi dev`: with reload
+enabled uvicorn uses a Selector loop that cannot spawn subprocesses, so
+Playwright's driver fails and every platform reports unavailable
+(`uv run fastapi dev --no-reload` also works, without hot reload).
+Production/Linux is unaffected.
 
 ## Egress proxy
 
-Set `PROXY_URL=http://user:pass@host:port` to route Chromium through a specific
-egress. This is the switch to use when the host's datacenter IP is challenged
-by a platform. Leave it empty to connect directly.
+Set `PROXY_URL=http://user:pass@host:port` to route Chromium through a
+specific egress. This is the switch to use when the host's datacenter IP
+is challenged by a platform — on the free tier, a residential proxy is
+the fix that actually works. Leave it empty to connect directly.
 
 ## Warm-up
 
-Hit `/api/v1/health` or run one search every ~10 minutes. This keeps the WAF
-profiles and tokens warm; a cold profile can take one extra attempt (and up to
-~30 seconds) before a platform returns data.
-
-## Scaling rule
-
-One container owns its profile directories. Never run multiple replicas that
-share the same `.browser` volume. To scale, shard providers across containers,
-each with its own volume; do not clone a container against a shared volume.
+Hit `/health` or run one search every ~10 minutes to keep WAF profiles
+and tokens warm. A cold profile can take one extra attempt (and up to
+~30 seconds) before a platform returns data. On the free plan this only
+helps while the instance stays awake.
 
 ## Unknowns
 
-- Datacenter IPs may still be challenged by some platforms; a residential or
-  proxy egress may be required.
+- Datacenter IPs may still be challenged; a residential proxy egress may
+  be required.
 - Chromium needs roughly 2 GB of RAM per container under load.
-- Cache, single-flight state and circuit breakers are in-memory and therefore
-  per process; they reset on restart and are not shared across replicas.
-- Platform adapters are reverse-engineered and can break when a site changes.
+- Cache, single-flight state and circuit breakers are in-memory and
+  therefore per process; they reset on restart and are not shared across
+  replicas.
+- Platform adapters are reverse-engineered and can break when a site
+  changes.

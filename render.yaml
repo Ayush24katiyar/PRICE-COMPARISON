@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: price-comparison-api
+    runtime: docker
+    plan: free
+    region: singapore # nearest region to India
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BROWSER_CHANNEL
+        value: chromium
+      - key: HEADLESS
+        value: "true"
+      - key: DEFAULT_LAT
+        value: "28.5506021"
+      - key: DEFAULT_LNG
+        value: "77.3505128"
+      - key: FRONTEND_ORIGINS
+        sync: false # set to the Vercel URL in the dashboard
+      - key: PYTHONIOENCODING
+        value: utf-8

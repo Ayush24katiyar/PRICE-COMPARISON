@@ -19,8 +19,10 @@ this slice; the API works and reports no providers until adapters are added.
 ```powershell
 cd backend
 uv sync
-uv run fastapi dev app/main.py
+uv run python dev.py
 ```
+
+On Windows use `uv run python dev.py`: plain `uv run fastapi dev` runs uvicorn's Selector loop, which cannot spawn Playwright's driver, so the API starts but all platforms report unavailable (`uv run fastapi dev --no-reload` also works, without hot reload).
 
 The API listens on http://127.0.0.1:8000 with docs at `/docs`.
 

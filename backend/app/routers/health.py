@@ -5,9 +5,12 @@ from app.providers import registry
 from app.services.orchestrator import breaker_snapshot
 
 router = APIRouter(tags=["health"])
+# Mounted without a prefix in main.py so a plain `GET /health` probe works too.
+root_router = APIRouter(tags=["health"])
 
 
 @router.get("/health")
+@root_router.get("/health", include_in_schema=False)
 async def health(request: Request) -> dict:
     browser = getattr(request.app.state, "browser", None)
     readiness = getattr(request.app.state, "readiness", None)
@@ -30,6 +33,8 @@ async def health(request: Request) -> dict:
     else:
         status = "ready"
 
+    browser_error = getattr(browser, "error", None) if browser is not None else None
+
     return {
         "status": status,
         "ready": ready,
@@ -37,6 +42,7 @@ async def health(request: Request) -> dict:
         "degraded": degraded,
         "uptime_s": uptime_s,
         "browser_available": bool(browser is not None and browser.available),
+        "browser_error": str(browser_error) if browser_error else None,
         "providers": [
             {
                 "name": provider.name,
