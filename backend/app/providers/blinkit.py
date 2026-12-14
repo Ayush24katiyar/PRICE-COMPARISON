@@ -95,11 +95,44 @@ class BlinkitProvider(BaseProvider):
     name = "blinkit"
     display_name = "Blinkit"
 
+    async def warm_up(self) -> None:
+        if not self.browser.available:
+            return
+
+        started = time.perf_counter()
+        page = None
+        error: str | None = None
+        try:
+            context = await self.browser.profile_context("blinkit")
+            page = await context.new_page()
+            await page.goto(
+                "https://blinkit.com/",
+                wait_until="domcontentloaded",
+                timeout=30000,
+            )
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
+        finally:
+            if page is not None:
+                try:
+                    await asyncio.shield(page.close())
+                except Exception:
+                    logger.warning(
+                        "failed to close blinkit warm-up page", exc_info=True
+                    )
+            logger.info(
+                "blinkit warm-up in %d ms%s",
+                int((time.perf_counter() - started) * 1000),
+                f" ({error})" if error else "",
+            )
+
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()
-        context = await self.browser.new_context()
+        context = await self.browser.profile_context("blinkit")
+        page = await context.new_page()
         try:
-            page = await context.new_page()
             await page.goto(
                 "https://blinkit.com/",
                 wait_until="domcontentloaded",
@@ -119,9 +152,9 @@ class BlinkitProvider(BaseProvider):
             )
         finally:
             try:
-                await asyncio.shield(self.browser.close_context(context))
+                await asyncio.shield(page.close())
             except Exception:
-                logger.warning("failed to close blinkit context", exc_info=True)
+                logger.warning("failed to close blinkit page", exc_info=True)
 
         if not isinstance(data, dict):
             raise ProviderError("blinkit search returned a non-object payload")

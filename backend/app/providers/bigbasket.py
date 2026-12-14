@@ -176,33 +176,60 @@ class BigBasketProvider(BaseProvider):
     name = "bigbasket"
     display_name = "BigBasket (BB Now)"
 
-    async def search(self, query: str, location: Location) -> PlatformResult:
+    async def warm_up(self) -> None:
+        if not self.browser.available:
+            return
+
         started = time.perf_counter()
-        context = await self.browser.new_context()
-        data: Any = None
+        page = None
+        error: str | None = None
         try:
+            context = await self.browser.profile_context("bigbasket")
             page = await context.new_page()
-            try:
-                await page.goto(
-                    HOME_URL,
-                    wait_until="domcontentloaded",
-                    timeout=45000,
-                )
-                slug = quote(_slug(query), safe="-")
-                url = f"{SEARCH_URL}?type=ps&slug={slug}&page=1"
-                # No custom headers: an x-channel header fails the CORS
-                # preflight, and the defaults already carry the session cookies.
-                data = await self.browser.fetch_json_in_page(page, url)
-            finally:
+            await page.goto(
+                HOME_URL,
+                wait_until="domcontentloaded",
+                timeout=45000,
+            )
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
+        finally:
+            if page is not None:
                 try:
                     await asyncio.shield(page.close())
                 except Exception:
-                    logger.warning("failed to close bigbasket page", exc_info=True)
+                    logger.warning(
+                        "failed to close bigbasket warm-up page", exc_info=True
+                    )
+            logger.info(
+                "bigbasket warm-up in %d ms%s",
+                int((time.perf_counter() - started) * 1000),
+                f" ({error})" if error else "",
+            )
+
+    async def search(self, query: str, location: Location) -> PlatformResult:
+        started = time.perf_counter()
+        context = await self.browser.profile_context("bigbasket")
+        page = await context.new_page()
+        data: Any = None
+        try:
+            await page.goto(
+                HOME_URL,
+                wait_until="domcontentloaded",
+                timeout=45000,
+            )
+            slug = quote(_slug(query), safe="-")
+            url = f"{SEARCH_URL}?type=ps&slug={slug}&page=1"
+            # No custom headers: an x-channel header fails the CORS
+            # preflight, and the defaults already carry the session cookies.
+            data = await self.browser.fetch_json_in_page(page, url)
         finally:
             try:
-                await asyncio.shield(self.browser.close_context(context))
+                await asyncio.shield(page.close())
             except Exception:
-                logger.warning("failed to close bigbasket context", exc_info=True)
+                logger.warning("failed to close bigbasket page", exc_info=True)
 
         if not isinstance(data, dict):
             raise ProviderError("bigbasket search returned a non-object payload")

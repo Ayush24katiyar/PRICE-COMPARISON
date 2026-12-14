@@ -261,51 +261,83 @@ class ZeptoProvider(BaseProvider):
             page, url, headers=_replay_headers(headers)
         )
 
+    async def warm_up(self) -> None:
+        if not self.browser.available:
+            return
+
+        started = time.perf_counter()
+        page = None
+        error: str | None = None
+        try:
+            context = await self.browser.profile_context("zepto")
+            page = await context.new_page()
+            await page.goto(
+                HOME_URL, wait_until="domcontentloaded", timeout=45000
+            )
+            await page.goto(
+                SEARCH_PAGE_URL.format(quote("milk", safe="")),
+                wait_until="domcontentloaded",
+                timeout=45000,
+            )
+            # Give the search page's BFF headers and store context time to exist.
+            await page.wait_for_timeout(3000)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
+        finally:
+            if page is not None:
+                try:
+                    await asyncio.shield(page.close())
+                except Exception:
+                    logger.warning(
+                        "failed to close zepto warm-up page", exc_info=True
+                    )
+            logger.info(
+                "zepto warm-up in %d ms%s",
+                int((time.perf_counter() - started) * 1000),
+                f" ({error})" if error else "",
+            )
+
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()
-        context = await self.browser.new_context()
+        context = await self.browser.profile_context("zepto")
+        page = await context.new_page()
         captured: list[dict[str, Any]] = []
         api_requests: list[dict[str, str]] = []
         store_requests: list[dict[str, str]] = []
         failures: list[str] = []
 
         try:
-            page = await context.new_page()
-            try:
-                _record(page, captured, api_requests, store_requests, failures)
-                await page.goto(
-                    HOME_URL, wait_until="domcontentloaded", timeout=45000
-                )
-                await page.goto(
-                    SEARCH_PAGE_URL.format(quote(query, safe="")),
-                    wait_until="domcontentloaded",
-                    timeout=45000,
-                )
+            _record(page, captured, api_requests, store_requests, failures)
+            await page.goto(
+                HOME_URL, wait_until="domcontentloaded", timeout=45000
+            )
+            await page.goto(
+                SEARCH_PAGE_URL.format(quote(query, safe="")),
+                wait_until="domcontentloaded",
+                timeout=45000,
+            )
 
-                for _ in range(25):
-                    if captured:
-                        break
-                    await page.wait_for_timeout(1000)
-
+            for _ in range(25):
                 if captured:
-                    payload = captured[-1]
-                    logger.info("zepto search payload captured from page traffic")
-                else:
-                    await page.wait_for_timeout(500)
-                    logger.info("zepto search payload not captured; replaying harvested headers")
-                    payload = await self._replay(
-                        page, query, api_requests, store_requests, failures
-                    )
-            finally:
-                try:
-                    await asyncio.shield(page.close())
-                except Exception:
-                    logger.warning("failed to close zepto page", exc_info=True)
+                    break
+                await page.wait_for_timeout(1000)
+
+            if captured:
+                payload = captured[-1]
+                logger.info("zepto search payload captured from page traffic")
+            else:
+                await page.wait_for_timeout(500)
+                logger.info("zepto search payload not captured; replaying harvested headers")
+                payload = await self._replay(
+                    page, query, api_requests, store_requests, failures
+                )
         finally:
             try:
-                await asyncio.shield(self.browser.close_context(context))
+                await asyncio.shield(page.close())
             except Exception:
-                logger.warning("failed to close zepto context", exc_info=True)
+                logger.warning("failed to close zepto page", exc_info=True)
 
         if not isinstance(payload, dict):
             raise ProviderError("zepto search returned a non-object payload")

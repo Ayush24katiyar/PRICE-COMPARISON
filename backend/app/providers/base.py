@@ -21,3 +21,7 @@ class BaseProvider(ABC):
     @abstractmethod
     async def search(self, query: str, location: Location) -> PlatformResult:
         """Fetch offers for ``query`` near ``location``."""
+
+    async def warm_up(self) -> None:
+        """Optional: prepare a platform session so the first real search is fast."""
+        return None

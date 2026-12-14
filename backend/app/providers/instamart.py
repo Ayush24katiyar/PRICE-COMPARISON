@@ -197,6 +197,50 @@ class InstamartProvider(BaseProvider):
     name = "instamart"
     display_name = "Swiggy Instamart"
 
+    async def warm_up(self) -> None:
+        """Clear the WAF challenge on the persistent profile before a real search."""
+        started = time.perf_counter()
+        warm = False
+        error: str | None = None
+        page: Page | None = None
+
+        try:
+            context = await self.browser.profile_context("swiggy")
+            page = await context.new_page()
+            await page.goto(
+                "https://www.swiggy.com/instamart/search?query=milk",
+                wait_until="domcontentloaded",
+                timeout=30000,
+            )
+
+            deadline = time.monotonic() + 30.0
+            while time.monotonic() < deadline:
+                if not await _challenge_visible(page):
+                    warm = True
+                    break
+                await page.wait_for_timeout(1000)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}".replace("\n", " ").strip()[:200]
+        finally:
+            if page is not None:
+                # The context is shared and owned by BrowserEngine; never close
+                # it here, and keep the page close cancellation-safe.
+                try:
+                    await asyncio.shield(page.close())
+                except Exception:
+                    logger.warning(
+                        "failed to close instamart warm-up page", exc_info=True
+                    )
+
+            logger.info(
+                "instamart warm-up %s in %d ms%s",
+                "warm" if warm else "not warm",
+                int((time.perf_counter() - started) * 1000),
+                f" ({error})" if error else "",
+            )
+
     async def _fetch_payload(self, page: Page, query: str) -> Any:
         return await self.browser.fetch_json_in_page(
             page,

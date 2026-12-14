@@ -12,9 +12,13 @@ class Settings(BaseSettings):
     default_lng: float = 77.2090
     cache_ttl: int = 120
     provider_timeout: float = 25.0
-    search_deadline: float = 15.0
+    # Persistent contexts make warm platform calls ~5-8s; 20s is headroom,
+    # not the mechanism that makes them fit.
+    search_deadline: float = 20.0
     breaker_threshold: int = 3
     breaker_cooldown: float = 120.0
+    # Re-warm platform sessions periodically so WAF tokens stay fresh.
+    warmup_interval: float = 600.0
     headless: bool = True
     browser_channel: str = "chrome"
     profile_dir: str = ".browser"

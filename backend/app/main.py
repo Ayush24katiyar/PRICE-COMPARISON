@@ -1,5 +1,6 @@
+import asyncio
 import logging
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,6 +14,32 @@ from app.services.cache import TTLMemoryCache
 
 logger = logging.getLogger(__name__)
 
+# One warm-up pass at a time; periodic ticks that find it held are skipped.
+_WARMUP_LOCK = asyncio.Lock()
+
+
+async def _warm_up_once(providers) -> bool:
+    """Run one warm-up pass, or return False if one is already in progress."""
+    if _WARMUP_LOCK.locked():
+        logger.debug("warm-up tick skipped; previous warm-up is still running")
+        return False
+
+    async with _WARMUP_LOCK:
+        for provider in providers:
+            try:
+                await provider.warm_up()
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception("warm-up failed for %s", provider.name)
+    return True
+
+
+async def _periodic_warm_up(providers, interval: float) -> None:
+    while True:
+        await asyncio.sleep(interval)
+        await _warm_up_once(providers)
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -23,17 +50,44 @@ async def lifespan(app: FastAPI):
         # refusing to boot when the data directory is unwritable.
         logger.exception("locations store unavailable; saved locations are disabled")
 
-    engine = BrowserEngine(get_settings())
+    settings = get_settings()
+    engine = BrowserEngine(settings)
     cache = TTLMemoryCache()
 
     app.state.browser = engine
     app.state.cache = cache
+    app.state.warmup_task = None
+    app.state.warmup_loop_task = None
     registry.configure(engine)
 
     await engine.start()
+
+    if not engine.available:
+        logger.warning("browser engine unavailable; skipping provider warm-up")
+    else:
+        providers = list(registry.PROVIDERS)
+        app.state.warmup_task = asyncio.create_task(
+            _warm_up_once(providers), name="provider-warmup"
+        )
+        if settings.warmup_interval > 0:
+            app.state.warmup_loop_task = asyncio.create_task(
+                _periodic_warm_up(providers, settings.warmup_interval),
+                name="provider-warmup-loop",
+            )
+
     try:
         yield
     finally:
+        tasks = [
+            task
+            for task in (app.state.warmup_task, app.state.warmup_loop_task)
+            if task is not None
+        ]
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
+            with suppress(asyncio.CancelledError):
+                await task
         await engine.stop()
 
 
