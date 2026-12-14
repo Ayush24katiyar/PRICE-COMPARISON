@@ -188,7 +188,7 @@ async def test_deadline_returns_partial_results() -> None:
         )
 
     async def slow_handler(query: str) -> PlatformResult:
-        await asyncio.sleep(5)
+        await asyncio.Event().wait()
         return PlatformResult(
             platform="slow",
             display_name="Slow",
@@ -200,7 +200,7 @@ async def test_deadline_returns_partial_results() -> None:
     fast = _StubProvider("fast", fast_handler)
     slow = _StubProvider("slow", slow_handler)
     settings = Settings(
-        search_deadline=0.1,
+        search_deadline=0.2,
         provider_timeout=10.0,
         breaker_threshold=3,
         breaker_cooldown=120.0,
@@ -212,7 +212,7 @@ async def test_deadline_returns_partial_results() -> None:
     )
     elapsed = time.perf_counter() - started
 
-    assert elapsed < 2
+    assert elapsed < settings.search_deadline + 2.0
     assert [result.platform for result in response.results] == ["fast", "slow"]
     assert response.results[0].status == "ok"
     assert len(response.results[0].offers) == 1

@@ -95,11 +95,12 @@ class BlinkitProvider(BaseProvider):
     name = "blinkit"
     display_name = "Blinkit"
 
-    async def warm_up(self) -> None:
+    async def warm_up(self) -> bool:
         if not self.browser.available:
-            return
+            return False
 
         started = time.perf_counter()
+        warm = False
         page = None
         error: str | None = None
         try:
@@ -110,6 +111,7 @@ class BlinkitProvider(BaseProvider):
                 wait_until="domcontentloaded",
                 timeout=30000,
             )
+            warm = True
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -127,6 +129,7 @@ class BlinkitProvider(BaseProvider):
                 int((time.perf_counter() - started) * 1000),
                 f" ({error})" if error else "",
             )
+        return warm
 
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()

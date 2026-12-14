@@ -183,7 +183,7 @@ async def test_warm_up_uses_profile_and_closes_only_page(
     browser = _FakeBrowser(payload)
     provider = provider_cls(browser)
 
-    await provider.warm_up()
+    assert await provider.warm_up() is True
 
     page = browser.context.pages[0]
     assert browser.profile_names == [name]
@@ -204,7 +204,7 @@ async def test_warm_up_skips_when_engine_unavailable(
     browser = _FakeBrowser(payload, available=False)
     provider = provider_cls(browser)
 
-    await provider.warm_up()
+    assert await provider.warm_up() is False
 
     assert browser.profile_names == []
     assert browser.context.pages == []
@@ -217,7 +217,7 @@ async def test_warm_up_swallows_navigation_error(
     browser = _FakeBrowser(payload, goto_error=RuntimeError("boom"))
     provider = provider_cls(browser)
 
-    await provider.warm_up()
+    assert await provider.warm_up() is False
 
     assert browser.profile_names == [name]
     assert browser.close_context_calls == 0

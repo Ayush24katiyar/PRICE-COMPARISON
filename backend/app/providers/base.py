@@ -22,6 +22,9 @@ class BaseProvider(ABC):
     async def search(self, query: str, location: Location) -> PlatformResult:
         """Fetch offers for ``query`` near ``location``."""
 
-    async def warm_up(self) -> None:
-        """Optional: prepare a platform session so the first real search is fast."""
+    async def warm_up(self) -> bool | None:
+        """Optional: prepare a platform session so the first real search is fast.
+
+        Return True when warm and False when not; None is treated as success.
+        """
         return None

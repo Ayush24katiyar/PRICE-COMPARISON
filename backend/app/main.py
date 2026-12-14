@@ -16,6 +16,38 @@ logger = logging.getLogger(__name__)
 
 # One warm-up pass at a time; periodic ticks that find it held are skipped.
 _WARMUP_LOCK = asyncio.Lock()
+_WARMUP_RETRY_DELAY = 30.0
+
+
+async def _warm_up_with_retry(provider) -> None:
+    for attempt in range(1, 4):
+        try:
+            result = await provider.warm_up()
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            logger.exception("warm-up failed for %s", provider.name)
+            result = False
+
+        if result is None or result is True:
+            logger.info(
+                "warm-up succeeded for %s on attempt %d", provider.name, attempt
+            )
+            return
+        if attempt < 3:
+            await asyncio.sleep(_WARMUP_RETRY_DELAY)
+
+    logger.warning("warm-up did not succeed for %s after 3 attempts", provider.name)
+
+
+async def _initial_warm_up(providers) -> None:
+    if _WARMUP_LOCK.locked():
+        logger.debug("initial warm-up skipped; another warm-up is running")
+        return
+
+    async with _WARMUP_LOCK:
+        for provider in providers:
+            await _warm_up_with_retry(provider)
 
 
 async def _warm_up_once(providers) -> bool:
@@ -67,7 +99,7 @@ async def lifespan(app: FastAPI):
     else:
         providers = list(registry.PROVIDERS)
         app.state.warmup_task = asyncio.create_task(
-            _warm_up_once(providers), name="provider-warmup"
+            _initial_warm_up(providers), name="provider-warmup"
         )
         if settings.warmup_interval > 0:
             app.state.warmup_loop_task = asyncio.create_task(

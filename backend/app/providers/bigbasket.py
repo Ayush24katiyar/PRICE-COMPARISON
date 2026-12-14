@@ -176,11 +176,12 @@ class BigBasketProvider(BaseProvider):
     name = "bigbasket"
     display_name = "BigBasket (BB Now)"
 
-    async def warm_up(self) -> None:
+    async def warm_up(self) -> bool:
         if not self.browser.available:
-            return
+            return False
 
         started = time.perf_counter()
+        warm = False
         page = None
         error: str | None = None
         try:
@@ -191,6 +192,7 @@ class BigBasketProvider(BaseProvider):
                 wait_until="domcontentloaded",
                 timeout=45000,
             )
+            warm = True
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -208,6 +210,7 @@ class BigBasketProvider(BaseProvider):
                 int((time.perf_counter() - started) * 1000),
                 f" ({error})" if error else "",
             )
+        return warm
 
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()

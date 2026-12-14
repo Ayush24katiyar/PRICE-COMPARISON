@@ -261,11 +261,12 @@ class ZeptoProvider(BaseProvider):
             page, url, headers=_replay_headers(headers)
         )
 
-    async def warm_up(self) -> None:
+    async def warm_up(self) -> bool:
         if not self.browser.available:
-            return
+            return False
 
         started = time.perf_counter()
+        warm = False
         page = None
         error: str | None = None
         try:
@@ -281,6 +282,7 @@ class ZeptoProvider(BaseProvider):
             )
             # Give the search page's BFF headers and store context time to exist.
             await page.wait_for_timeout(3000)
+            warm = True
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -298,6 +300,7 @@ class ZeptoProvider(BaseProvider):
                 int((time.perf_counter() - started) * 1000),
                 f" ({error})" if error else "",
             )
+        return warm
 
     async def search(self, query: str, location: Location) -> PlatformResult:
         started = time.perf_counter()

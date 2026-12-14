@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import threading
 import time
 from types import SimpleNamespace
@@ -47,8 +48,9 @@ class _Provider(BaseProvider):
 
 
 @pytest.fixture(autouse=True)
-def _fresh_warmup_lock():
+def _fresh_warmup_state(monkeypatch: pytest.MonkeyPatch):
     main._WARMUP_LOCK = asyncio.Lock()
+    monkeypatch.setattr(main, "_WARMUP_RETRY_DELAY", 0.0)
     yield
 
 
@@ -192,3 +194,63 @@ async def test_concurrent_tick_is_skipped() -> None:
 
     release.set()
     assert await first is True
+
+
+class _FlakyProvider(_Provider):
+    async def warm_up(self) -> bool:
+        self.calls += 1
+        return self.calls >= 2
+
+
+class _AlwaysFailingProvider(_Provider):
+    async def warm_up(self) -> bool:
+        self.calls += 1
+        return False
+
+
+async def test_initial_warm_up_retries_until_success(caplog) -> None:
+    provider = _FlakyProvider()
+
+    with caplog.at_level(logging.INFO, logger="app.main"):
+        await main._initial_warm_up([provider])
+
+    assert provider.calls == 2
+    successes = [
+        record
+        for record in caplog.records
+        if "warm-up succeeded" in record.getMessage()
+    ]
+    assert len(successes) == 1
+
+
+async def test_initial_warm_up_gives_up_after_three_attempts() -> None:
+    provider = _AlwaysFailingProvider()
+
+    started = time.perf_counter()
+    await main._initial_warm_up([provider])
+
+    assert provider.calls == 3
+    assert time.perf_counter() - started < 1.0
+
+
+async def test_initial_warm_up_cancels_during_backoff(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    provider = _AlwaysFailingProvider()
+    monkeypatch.setattr(main, "_WARMUP_RETRY_DELAY", 3600.0)
+
+    task = asyncio.create_task(main._initial_warm_up([provider]))
+    for _ in range(100):
+        if provider.calls:
+            break
+        await asyncio.sleep(0)
+    assert provider.calls == 1
+
+    await asyncio.sleep(0)
+    started = time.perf_counter()
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+
+    assert time.perf_counter() - started < 1.0
+    assert task.cancelled()

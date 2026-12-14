@@ -384,6 +384,10 @@ async def search(
                 "search deadline %.1fs exceeded; returning partial results",
                 settings.search_deadline,
             )
+            # Cancel first so reaping cannot wait for the stragglers' real work.
+            # Their shielded finally blocks still run their page/context cleanup.
+            for task in tasks:
+                task.cancel()
             results = _deadline_results(active_providers, tasks)
             await asyncio.gather(*tasks, return_exceptions=True)
         else:

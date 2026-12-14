@@ -197,7 +197,7 @@ class InstamartProvider(BaseProvider):
     name = "instamart"
     display_name = "Swiggy Instamart"
 
-    async def warm_up(self) -> None:
+    async def warm_up(self) -> bool:
         """Clear the WAF challenge on the persistent profile before a real search."""
         started = time.perf_counter()
         warm = False
@@ -240,6 +240,7 @@ class InstamartProvider(BaseProvider):
                 int((time.perf_counter() - started) * 1000),
                 f" ({error})" if error else "",
             )
+        return warm
 
     async def _fetch_payload(self, page: Page, query: str) -> Any:
         return await self.browser.fetch_json_in_page(
