@@ -1,0 +1,33 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+.vercel/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime data: browser profiles, saved locations, sqlite sidecars
+backend/.browser/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs, OS noise, coverage
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.coverage
+htmlcov/

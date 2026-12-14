@@ -1,0 +1,933 @@
+{
+  "layout": [
+    {
+      "widgetId": "PRODUCT_GRID",
+      "widgetName": "SEARCHED_PRODUCTS_0",
+      "data": {
+        "fetchMode": "local",
+        "resolver": {
+          "useLocal": false,
+          "type": "product_grid",
+          "data": {
+            "items": [
+              {
+                "productResponse": {
+                  "recommendationId": "",
+                  "objectId": "816126c5-3fa9-5706-be57-c2b3ff7ceced",
+                  "id": "816126c5-3fa9-5706-be57-c2b3ff7ceced",
+                  "storeId": "b4dc8d65-ed2e-4142-81b6-373982b13500",
+                  "product": {
+                    "brand": "Nandini",
+                    "brandId": "ef77c6aa-2f07-4843-a955-7972f6d069d7",
+                    "countryOfOrigin": "India",
+                    "description": [
+                      "Karnatakas highest selling and most preferred milk. Pasteurised Toned milk with Min. 3.0% fat and Min.8.5 % SNF content make this milk the best choice for all purposes and all generation. Available in 200ml/250ml\"",
+                      "500ml",
+                      "\"1 liter and 6 liters pouches. Homogenised variants also available. To be consumed the same day."
+                    ],
+                    "discountApplicable": false,
+                    "howToUse": null,
+                    "id": "5dac97a5-0241-4b24-9a5d-8243838257f5",
+                    "imported": true,
+                    "ingredients": null,
+                    "l3CategoryIds": [
+                      "f395f647-61da-4818-83df-9f35d5fe6b5f"
+                    ],
+                    "manufacturerAddress": "Karnataka Co-Operative Milk Producer's Federation Limited, KMF Complex, D.R.College Post, Dr.M.H.Marigowda Road, Bengaluru-560 029.",
+                    "manufacturerName": "Karnataka Co-Operative Milk Producer's Federation Limited",
+                    "minimumRequiredAge": 0,
+                    "name": "Nandini Toned Fresh Milk | Pouch",
+                    "pharmaceuticalInfo": null,
+                    "prioritisedSearchKeywords": null,
+                    "searchKeywords": null,
+                    "primarySubcategory": "22964a2b-0439-4236-9950-0d71b532b243",
+                    "productType": "SELLABLESKU"
+                  },
+                  "productVariant": {
+                    "formattedPacksize": "500 ml",
+                    "fssaiLicense": "1.12183E+13",
+                    "id": "25eb526c-9c26-48cd-95a3-8e4058910f8a",
+                    "images": [
+                      {
+                        "height": 1000,
+                        "hidePadding": true,
+                        "id": "f488badb-bf5c-4c12-bafc-fc94fb6dfc0a",
+                        "lottiePath": null,
+                        "mediaType": "IMAGE",
+                        "name": "4310abbb-5eae-4990-948e-1e3ac12d686a.png",
+                        "path": "cms/product_variant/4310abbb-5eae-4990-948e-1e3ac12d686a.png",
+                        "videoPath": null,
+                        "width": 1000,
+                        "sizeInBytes": 0,
+                        "metaData": {
+                          "aspectRatio": null,
+                          "resizeMode": "contain"
+                        }
+                      }
+                    ],
+                    "maxAllowedQuantity": 30,
+                    "meta": {
+                      "query_matching_bucket": "",
+                      "searchFeedBucket": null,
+                      "isSemantic": false,
+                      "vip_deal_product_tile_state": 0,
+                      "is_vip_deal_product": false,
+                      "ads_deboosting_old_position": 0,
+                      "ads_deboosting_new_position": 0,
+                      "ads_flywheel_old_position": 0,
+                      "ads_flywheel_new_position": 0,
+                      "is_fly_wheel_ad": false,
+                      "source_tag": ""
+                    },
+                    "mrp": 2700,
+                    "packagingType": null,
+                    "packsize": 500,
+                    "pharmaceuticalInfo": null,
+                    "quantity": 169,
+                    "shelfLifeInHours": "72",
+                    "showOnlyInBundles": false,
+                    "storageInstructions": null,
+                    "unitOfMeasure": "MILLILITRE",
+                    "unlisted": false,
+                    "weightInGms": 500,
+                    "productId": "5dac97a5-0241-4b24-9a5d-8243838257f5",
+                    "isActive": true,
+                    "priceSegmentType": "",
+                    "widthInMm": 500,
+                    "cuisineType": "",
+                    "productTheme": "",
+                    "l4Attributes": {
+                      "drugType": null,
+                      "prescriptionRequired": null
+                    },
+                    "ratingSummary": {
+                      "averageRating": 4.8,
+                      "totalRatings": 302635,
+                      "totalReviews": 0
+                    }
+                  },
+                  "discountedSellingPrice": 2700,
+                  "discountPercent": 0,
+                  "discountAmount": 0,
+                  "storeProductDiscountId": "",
+                  "availableQuantity": 30,
+                  "quantity": 169,
+                  "allocatedQuantity": 0,
+                  "stockoutThresholdQuantity": 0,
+                  "outOfStock": false,
+                  "mrp": 2700,
+                  "productType": "SELLABLESKU",
+                  "priority": 0,
+                  "cached": false,
+                  "isNewProduct": false,
+                  "sellingPrice": 2700,
+                  "isActive": true,
+                  "isBestOffer": false,
+                  "isPrimary": true,
+                  "rollUpIds": null,
+                  "meta": {
+                    "tags": [
+                      {
+                        "type": ""
+                      }
+                    ],
+                    "tagsV2": {
+                      "P0": {
+                        "attachment": {
+                          "height": 36,
+                          "hidePadding": false,
+                          "id": "7f9897d0-a247-4079-af59-da82a6ae7592",
+                          "lottiePath": "",
+                          "mediaType": "IMAGE",
+                          "name": "P0 - Discount.png",
+                          "path": "inventory/product/a61dd64f-be76-4ef6-8df8-802e086ecf56-P0_-_Discount.png",
+                          "videoPath": "",
+                          "width": 88,
+                          "sizeInBytes": 0,
+                          "metaData": null
+                        },
+                        "id": "479ac2d1-b3e0-494c-bda4-300d124c4b88",
+                        "pdpAttachment": {
+                          "height": 36,
+                          "hidePadding": false,
+                          "id": "7f9897d0-a247-4079-af59-da82a6ae7592",
+                          "lottiePath": "",
+                          "mediaType": "IMAGE",
+                          "name": "P0 - Discount.png",
+                          "path": "inventory/product/a61dd64f-be76-4ef6-8df8-802e086ecf56-P0_-_Discount.png",
+                          "videoPath": "",
+                          "width": 88,
+                          "sizeInBytes": 0,
+                          "metaData": null
+                        },
+                        "position": "P0",
+                        "tagName": "Product Discount",
+                        "tagText": "",
+                        "tagType": "DISCOUNT"
+                      }
+                    },
+                    "query_matching_bucket": "Span",
+                    "debug_platform_query_matching_bucket": "span",
+                    "searchFeedBucket": null,
+                    "isSemantic": false,
+                    "vip_deal_product_tile_state": 0,
+                    "is_vip_deal_product": false,
+                    "ads_deboosting_old_position": 0,
+                    "ads_deboosting_new_position": 0,
+                    "ads_flywheel_old_position": 0,
+                    "ads_flywheel_new_position": 0,
+                    "is_fly_wheel_ad": false,
+                    "atlasScore": 999,
+                    "semanticScore": 999,
+                    "source_tag": ""
+                  },
+                  "pricingCampaigns": null,
+                  "primaryCategoryName": "Dairy, Bread & Eggs",
+                  "primaryCategoryId": "4b938e02-7bde-4479-bc0a-2b54cb6bd5f5",
+                  "zeptoPassPrice": 0,
+                  "zeptoPassPriceDiscountPercent": 0,
+                  "zeptoPassPricingCampaigns": [],
+                  "zeptoPassPriceDiscountPercentDifference": 0,
+                  "uclId": "",
+                  "valueBasedDiscount": {
+                    "passDiscountTier": null,
+                    "nonPassDiscountTier": null,
+                    "passTotalDiscount": null,
+                    "nonPassTotalDiscount": null
+                  },
+                  "l3CategoriesDetail": null,
+                  "itemVariant": null,
+                  "properties": null,
+                  "rankingParams": {
+                    "l30RPI": 0,
+                    "l30ORD": 0
+                  },
+                  "searchFeedBucket": "",
+                  "searchFeedOrder": 0,
+                  "superSaverSellingPrice": 2700,
+                  "productCardTags": {},
+                  "zeptoPassPricePerUom": null,
+                  "showSuperSaverPrice": false,
+                  "categories": null,
+                  "subCategories": null,
+                  "brands": null,
+                  "showDailyBogoStrip": null,
+                  "isWishlistEnabled": true,
+                  "addOnInfo": null,
+                  "action": null,
+                  "itemisationStockInfo": null,
+                  "bottomsheetType": "v1",
+                  "isCafe": false,
+                  "pricingData": {
+                    "pricingEntityPrices": [
+                      {
+                        "pricingEntity": "SUPER_SAVER",
+                        "discountedSellingPrice": 2700
+                      },
+                      {
+                        "pricingEntity": "ULTRA_SAVER",
+                        "discountedSellingPrice": 2700
+                      }
+                    ]
+                  },
+                  "atcActions": null,
+                  "greyStripEnabled": false,
+                  "colour": "",
+                  "material_type": "",
+                  "design_type": "",
+                  "size": "",
+                  "capacity": "",
+                  "bundleItems": null,
+                  "rollUpVariantsDetails": null,
+                  "brandDeliveryOfferDetails": null,
+                  "primarySubcategoryName": "",
+                  "consumerL3CategoryNames": null,
+                  "primarySubcategoryId": "",
+                  "l4Attributes": null,
+                  "price": {
+                    "percentageDifference": 0,
+                    "mrp": 0,
+                    "sp": 0
+                  },
+                  "cachedReRankingParams": {
+                    "AtlasRecallRank": 0,
+                    "Rank25Variant": 0,
+                    "ATCPI": 0,
+                    "IsOrganicBucket": false,
+                    "OrganicScore": 0
+                  },
+                  "promos": null,
+                  "greyStripOverridden": false
+                },
+                "info": null,
+                "position": 0,
+                "index": 0
+              },
+              {
+                "productResponse": {
+                  "recommendationId": "",
+                  "objectId": "916cde4f-9f86-5890-a45f-dd19ce9f6676",
+                  "id": "916cde4f-9f86-5890-a45f-dd19ce9f6676",
+                  "storeId": "b4dc8d65-ed2e-4142-81b6-373982b13500",
+                  "product": {
+                    "brand": "Nandini",
+                    "brandId": "ef77c6aa-2f07-4843-a955-7972f6d069d7",
+                    "countryOfOrigin": "India",
+                    "description": [
+                      "Goodlife Smart Homogenised Double Toned Milk UHT processed milk with Min 1.5% fat and Min 9.0% SNF fortified with vitamins A and D. Suitable for preparing tea/coffee\"",
+                      "\"milk shakes and milk delights for people leading a fitness conscious lifestyle. To be consumed the same day."
+                    ],
+                    "discountApplicable": false,
+                    "howToUse": null,
+                    "id": "93e31bee-83e9-4304-a402-39b89e3d4df2",
+                    "imported": true,
+                    "ingredients": null,
+                    "l3CategoryIds": [
+                      "0785a36d-072a-4780-a196-6366f7a68822"
+                    ],
+                    "manufacturerAddress": "Karnataka Co-Operative Milk Producer's Federation Limited, KMF Complex, D.R.College Post, Dr.M.H.Marigowda Road, Bengaluru-560 029.",
+                    "manufacturerName": "Karnataka Co-Operative Milk Producer's Federation Limited",
+                    "minimumRequiredAge": 0,
+                    "name": "Nandini Standardized Fresh Milk | Pouch",
+                    "pharmaceuticalInfo": null,
+                    "prioritisedSearchKeywords": null,
+                    "searchKeywords": null,
+                    "primarySubcategory": "22964a2b-0439-4236-9950-0d71b532b243",
+                    "productType": "SELLABLESKU"
+                  },
+                  "productVariant": {
+                    "formattedPacksize": "500 ml",
+                    "fssaiLicense": "",
+                    "id": "0cfdcd21-abb4-4151-bd80-f833942fa524",
+                    "images": [
+                      {
+                        "height": 1000,
+                        "hidePadding": true,
+                        "id": "524e1b0c-62bf-4551-9dc4-5c86397cc784",
+                        "lottiePath": null,
+                        "mediaType": "IMAGE",
+                        "name": "4dfbdba3-544b-45ed-a408-4dc30e8552c3.png",
+                        "path": "cms/product_variant/4dfbdba3-544b-45ed-a408-4dc30e8552c3.png",
+                        "videoPath": null,
+                        "width": 1000,
+                        "sizeInBytes": 0,
+                        "metaData": {
+                          "aspectRatio": null,
+                          "resizeMode": "contain"
+                        }
+                      }
+                    ],
+                    "maxAllowedQuantity": 30,
+                    "meta": {
+                      "query_matching_bucket": "",
+                      "searchFeedBucket": null,
+                      "isSemantic": false,
+                      "vip_deal_product_tile_state": 0,
+                      "is_vip_deal_product": false,
+                      "ads_deboosting_old_position": 0,
+                      "ads_deboosting_new_position": 0,
+                      "ads_flywheel_old_position": 0,
+                      "ads_flywheel_new_position": 0,
+                      "is_fly_wheel_ad": false,
+                      "source_tag": ""
+                    },
+                    "mrp": 3200,
+                    "packagingType": null,
+                    "packsize": 500,
+                    "pharmaceuticalInfo": null,
+                    "quantity": 127,
+                    "shelfLifeInHours": "72",
+                    "showOnlyInBundles": false,
+                    "storageInstructions": null,
+                    "unitOfMeasure": "MILLILITRE",
+                    "unlisted": false,
+                    "weightInGms": 500,
+                    "productId": "93e31bee-83e9-4304-a402-39b89e3d4df2",
+                    "isActive": true,
+                    "priceSegmentType": "",
+                    "widthInMm": 500,
+                    "cuisineType": "",
+                    "productTheme": "",
+                    "l4Attributes": {
+                      "drugType": null,
+                      "prescriptionRequired": null
+                    },
+                    "ratingSummary": {
+                      "averageRating": 4.7,
+                      "totalRatings": 406457,
+                      "totalReviews": 0
+                    }
+                  },
+                  "discountedSellingPrice": 3200,
+                  "discountPercent": 0,
+                  "discountAmount": 0,
+                  "storeProductDiscountId": "",
+                  "availableQuantity": 30,
+                  "quantity": 127,
+                  "allocatedQuantity": 0,
+                  "stockoutThresholdQuantity": 0,
+                  "outOfStock": false,
+                  "mrp": 3200,
+                  "productType": "SELLABLESKU",
+                  "priority": 0,
+                  "cached": false,
+                  "isNewProduct": false,
+                  "sellingPrice": 3200,
+                  "isActive": true,
+                  "isBestOffer": false,
+                  "isPrimary": true,
+                  "rollUpIds": null,
+                  "meta": {
+                    "tags": [
+                      {
+                        "type": ""
+                      }
+                    ],
+                    "tagsV2": {
+                      "P0": {
+                        "attachment": {
+                          "height": 36,
+                          "hidePadding": false,
+                          "id": "7f9897d0-a247-4079-af59-da82a6ae7592",
+                          "lottiePath": "",
+                          "mediaType": "IMAGE",
+                          "name": "P0 - Discount.png",
+                          "path": "inventory/product/a61dd64f-be76-4ef6-8df8-802e086ecf56-P0_-_Discount.png",
+                          "videoPath": "",
+                          "width": 88,
+                          "sizeInBytes": 0,
+                          "metaData": null
+                        },
+                        "id": "479ac2d1-b3e0-494c-bda4-300d124c4b88",
+                        "pdpAttachment": {
+                          "height": 36,
+                          "hidePadding": false,
+                          "id": "7f9897d0-a247-4079-af59-da82a6ae7592",
+                          "lottiePath": "",
+                          "mediaType": "IMAGE",
+                          "name": "P0 - Discount.png",
+                          "path": "inventory/product/a61dd64f-be76-4ef6-8df8-802e086ecf56-P0_-_Discount.png",
+                          "videoPath": "",
+                          "width": 88,
+                          "sizeInBytes": 0,
+                          "metaData": null
+                        },
+                        "position": "P0",
+                        "tagName": "Product Discount",
+                        "tagText": "",
+                        "tagType": "DISCOUNT"
+                      }
+                    },
+                    "query_matching_bucket": "Span",
+                    "debug_platform_query_matching_bucket": "span",
+                    "searchFeedBucket": null,
+                    "isSemantic": false,
+                    "vip_deal_product_tile_state": 0,
+                    "is_vip_deal_product": false,
+                    "ads_deboosting_old_position": 0,
+                    "ads_deboosting_new_position": 0,
+                    "ads_flywheel_old_position": 0,
+                    "ads_flywheel_new_position": 0,
+                    "is_fly_wheel_ad": false,
+                    "atlasScore": 998,
+                    "semanticScore": 998,
+                    "source_tag": ""
+                  },
+                  "pricingCampaigns": null,
+                  "primaryCategoryName": "Dairy, Bread & Eggs",
+                  "primaryCategoryId": "4b938e02-7bde-4479-bc0a-2b54cb6bd5f5",
+                  "zeptoPassPrice": 0,
+                  "zeptoPassPriceDiscountPercent": 0,
+                  "zeptoPassPricingCampaigns": [],
+                  "zeptoPassPriceDiscountPercentDifference": 0,
+                  "uclId": "",
+                  "valueBasedDiscount": {
+                    "passDiscountTier": null,
+                    "nonPassDiscountTier": null,
+                    "passTotalDiscount": null,
+                    "nonPassTotalDiscount": null
+                  },
+                  "l3CategoriesDetail": null,
+                  "itemVariant": null,
+                  "properties": null,
+                  "rankingParams": {
+                    "l30RPI": 0,
+                    "l30ORD": 0
+                  },
+                  "searchFeedBucket": "",
+                  "searchFeedOrder": 0,
+                  "superSaverSellingPrice": 3200,
+                  "productCardTags": {},
+                  "zeptoPassPricePerUom": null,
+                  "showSuperSaverPrice": false,
+                  "categories": null,
+                  "subCategories": null,
+                  "brands": null,
+                  "showDailyBogoStrip": null,
+                  "isWishlistEnabled": true,
+                  "addOnInfo": null,
+                  "action": null,
+                  "itemisationStockInfo": null,
+                  "bottomsheetType": "v1",
+                  "isCafe": false,
+                  "pricingData": {
+                    "pricingEntityPrices": [
+                      {
+                        "pricingEntity": "SUPER_SAVER",
+                        "discountedSellingPrice": 3200
+                      },
+                      {
+                        "pricingEntity": "ULTRA_SAVER",
+                        "discountedSellingPrice": 3200
+                      }
+                    ]
+                  },
+                  "atcActions": null,
+                  "greyStripEnabled": false,
+                  "colour": "",
+                  "material_type": "",
+                  "design_type": "",
+                  "size": "",
+                  "capacity": "",
+                  "bundleItems": null,
+                  "rollUpVariantsDetails": null,
+                  "brandDeliveryOfferDetails": null,
+                  "primarySubcategoryName": "",
+                  "consumerL3CategoryNames": null,
+                  "primarySubcategoryId": "",
+                  "l4Attributes": null,
+                  "price": {
+                    "percentageDifference": 0,
+                    "mrp": 0,
+                    "sp": 0
+                  },
+                  "cachedReRankingParams": {
+                    "AtlasRecallRank": 0,
+                    "Rank25Variant": 0,
+                    "ATCPI": 0,
+                    "IsOrganicBucket": false,
+                    "OrganicScore": 0
+                  },
+                  "promos": null,
+                  "greyStripOverridden": false
+                },
+                "info": null,
+                "position": 1,
+                "index": 1
+              }
+            ],
+            "title": null,
+            "queryId": null,
+            "tabIdStoreProductMap": {},
+            "subTitle": null,
+            "appliedTitle": null
+          }
+        },
+        "endOfList": false
+      },
+      "productGridViewMeta": {
+        "productCardVariant": "V3_SMALL_ABS_DISCOUNT",
+        "productCardVariantV2": "BASIC__S",
+        "numberOfColumns": 3,
+        "border": {
+          "width": 1,
+          "backgroundColor": "#F3F8FF"
+        },
+        "addButtonVariant": "variant_3",
+        "padding": [
+          12,
+          12,
+          4,
+          12
+        ],
+        "columnGap": 6,
+        "tagsScaleFactor": {
+          "P1": 0.83
+        },
+        "background": {}
+      },
+      "actions": null,
+      "analyticsMeta": {
+        "meta": {}
+      },
+      "widgetType": ""
+    }
+  ],
+  "footer": {
+    "widget": {
+      "widgetId": "",
+      "widgetName": "",
+      "data": {
+        "resolver": {
+          "useLocal": false,
+          "type": "",
+          "data": {
+            "items": null,
+            "title": null,
+            "queryId": null,
+            "tabIdStoreProductMap": {},
+            "subTitle": null,
+            "appliedTitle": null
+          }
+        },
+        "endOfList": false
+      },
+      "actions": null,
+      "analyticsMeta": {
+        "meta": {}
+      },
+      "widgetType": ""
+    }
+  },
+  "header": null,
+  "selectedTabId": 0,
+  "algoliaQueryID": "",
+  "showCigaretteBanner": false,
+  "pageProductCount": 30,
+  "totalProductCount": 200,
+  "currentPage": 0,
+  "hasReachedEnd": false,
+  "userSessionId": "REDACTED-SESSION-01",
+  "algoliaTimeOut": false,
+  "algoliaTypoTolerance": false,
+  "filters": {
+    "activeFilters": {
+      "brands": null,
+      "l3Categories": null
+    },
+    "allFilters": {
+      "brands": null,
+      "l3Categories": null
+    },
+    "topBrands": null
+  },
+  "showTobaccoConsentPopup": false,
+  "meta": {
+    "related_products_enabled": false,
+    "related_products_search_term_default": "milk",
+    "total_organic_products": 200,
+    "oos_organic_products": 0,
+    "instock_organic_products": 200,
+    "total_related_products": 0,
+    "oos_related_products": 0,
+    "instock_related_products": 0,
+    "total_results": 200,
+    "total_oos_results": 0,
+    "total_instock_results": 200,
+    "related_products_reason": "CompatibleComponentsNotFound",
+    "qcl_meta": {
+      "qcl_correction_not_done_reason": "CompatibleComponentsNotFound",
+      "qcl_correction_done_v3": false,
+      "is_real_time_qcl_done": false,
+      "real_time_qcl_not_done_reason": "rt_qcl_skipped_logged_out_user",
+      "is_normalized": false,
+      "final_search_term": "milk"
+    },
+    "inhouse_search_done": false,
+    "plp_primary_category_name_from_recall": "",
+    "plp_primary_category_mapping": "",
+    "plp_subcat_listing_logic": "",
+    "plp_experience_shown": false,
+    "plp_experience_not_shown_reason": "PlpExperimentNotEnabled",
+    "relevance_v2": {
+      "relevance_L1": [
+        {
+          "id": "4b938e02-7bde-4479-bc0a-2b54cb6bd5f5",
+          "name": "Dairy, Bread & Eggs",
+          "score": 0,
+          "presentInNonOpsRelevance": true
+        }
+      ],
+      "relevance_L2": [
+        {
+          "id": "22964a2b-0439-4236-9950-0d71b532b243",
+          "name": "Milk",
+          "score": 0,
+          "presentInNonOpsRelevance": true
+        }
+      ],
+      "relevance_L3": [
+        {
+          "id": "0785a36d-072a-4780-a196-6366f7a68822",
+          "name": "Fresh Cow Milk",
+          "score": 0.231824,
+          "presentInNonOpsRelevance": true
+        },
+        {
+          "id": "f395f647-61da-4818-83df-9f35d5fe6b5f",
+          "name": "Toned Milk",
+          "score": 0.37195638,
+          "presentInNonOpsRelevance": true
+        },
+        {
+          "id": "a9bc35df-e28d-4c70-a21f-7dd57d6ae735",
+          "name": "Tetra Pack Milk",
+          "score": 0.39667395,
+          "presentInNonOpsRelevance": true
+        },
+        {
+          "id": "a2e653bf-bb88-4aed-a95b-22b3b2d60543",
+          "name": "Fresh Buffalo Milk",
+          "score": 0.39673272,
+          "presentInNonOpsRelevance": true
+        }
+      ]
+    },
+    "relevance_L3_count": 4,
+    "relevance_variant_selected": 1,
+    "segmentations": [
+      "HEAD",
+      "TOP_1L"
+    ],
+    "query_intent_done": true,
+    "ds_query_type": "broad",
+    "ds_basket_building_flag": true,
+    "ds_basket_building_flag_data": "non-basket",
+    "filter_mode": 1,
+    "filter_state": "NO_FILTER_SELECTED",
+    "l3_superspan_results_count": 0,
+    "l3_span_results_count": 200,
+    "l3_partial_results_count": 0,
+    "l3_other_results_count": 0,
+    "l3_oos_superspan_results_count": 0,
+    "l3_oos_span_results_count": 0,
+    "l3_oos_partial_results_count": 0,
+    "l3_oos_other_results_count": 0,
+    "l3_instock_superspan_results_count": 0,
+    "l3_instock_span_results_count": 200,
+    "l3_instock_partial_results_count": 0,
+    "l3_instock_other_results_count": 0,
+    "l3_lexical_instock_superspan_results_count": 0,
+    "l3_lexical_instock_span_results_count": 200,
+    "l3_lexical_instock_partial_results_count": 0,
+    "l3_lexical_instock_other_results_count": 0,
+    "l3_semantic_instock_superspan_results_count": 0,
+    "l3_semantic_instock_span_results_count": 0,
+    "l3_semantic_instock_partial_results_count": 0,
+    "l3_semantic_instock_other_results_count": 0,
+    "oos_products_shown_count": 0,
+    "recommendations_instrumentation_info": {
+      "query_level_sku_recommendations_instrumentation_info": {},
+      "cross_sell_widget_instrumentation_info": {}
+    },
+    "is_scoped_search_enabled": false,
+    "scope_category": "",
+    "scope_subcategory": "",
+    "scoped_search_not_enabled_reason": "",
+    "oos_text_meta": "",
+    "source_search_term": "milk",
+    "recall_type_detail": {
+      "recall_type": "ORGANIC_RECALL_WITH_NO_TYPO_AND_EXACT_MATCH",
+      "recall_display_title": "Showing results for \"milk\""
+    },
+    "category_cohort_experiment_instrumentation_info": {
+      "highestConfidenceL1": "Dairy, Bread & Eggs",
+      "highestConfidenceL2": "Milk",
+      "relevanceLevel": "L1",
+      "cohortRankingNotEnabledReason": "UserIdNotPresent",
+      "categoryBasedRankingEnabled": false,
+      "isAtcDone": true
+    },
+    "meds_with_similar_salts_info": {},
+    "is_liquidation_done": false,
+    "liquidation_not_done_reason": "LiquidationMinProductsCriteriaFailed",
+    "l3_understanding_meta": {},
+    "product_grid_meta_info": {
+      "isProductGridFeatureEnabled": true,
+      "productGridSize": 3,
+      "productGridVariantType": "V3_SMALL_ABS_DISCOUNT",
+      "searchExperienceType": "3_3_discount_abs",
+      "isSfsOverrideEnabled": false
+    },
+    "buy_again_v2_boost_info": {},
+    "qrl_rerank_info_v2": {
+      "ranking_segmentation_error_occurred": false,
+      "default_qrl_rerank_done": false,
+      "qrl_default_rerank_not_done_reason": "RankingNotEnabledForFallback",
+      "qrl_default_rerank_source": "query_reranking_rank9_variant",
+      "qrl_explore_rerank_source": "query_reranking_rank9_variant",
+      "qrl_vector_rerank_source": "semantic_query_reranking_rank1_variant",
+      "qrl_default_reranking_list_product_count": 0,
+      "qrl_explore_search_product_count": 0,
+      "qrl_vector_search_product_count": 0,
+      "feature_store_meta": {
+        "feature_store_enabled": false
+      },
+      "user_personalization_meta": {
+        "is_user_personalized_ranking_done": false,
+        "total_user_personalized_ranked_product_count": 0,
+        "span_user_personalized_ranked_product_count": 0,
+        "partial_user_personalized_ranked_product_count": 0,
+        "other_user_personalized_ranked_product_count": 0
+      }
+    },
+    "unserviceable_store_deboosting_not_enabled_reason": "Both Dark store and superstores are unserviceable",
+    "store_stress_info": {
+      "storeIdUsedStressRanking": "b4dc8d65-ed2e-4142-81b6-373982b13500",
+      "storeStressRankingNotEnabledReason": "user not enabled for marketplaceType: SUPER_SAVER",
+      "storeStressRankingEnabled": false,
+      "rankingVariant": null,
+      "storeStressInCache": 0,
+      "storeStressEnum": ""
+    },
+    "pt_and_attributes_meta": {
+      "search_term_contains_attributes": 0,
+      "search_term_number_of_attributes": 0,
+      "search_term_PT": [],
+      "search_term_brand": [],
+      "pt_brand_source": "mongo",
+      "attribute_relevance_version": "v1",
+      "search_term_contains_brand": 0,
+      "search_term_attributes": []
+    },
+    "vip_deals_meta": {
+      "total_vip_deal_atlas_boosted_cnt": 0
+    },
+    "autosuggestion_live_ranker_meta": {
+      "ctr_ranking_done": false,
+      "cvr_ranking_done": false
+    },
+    "autosuggestion_promotion_meta": {
+      "promotion_applied": false
+    },
+    "vip_deals_horizontal_card_widget_instrumentation_info": {
+      "deal_cards_loaded": 0
+    },
+    "special_event_instrumentation_info": {
+      "events": null,
+      "special_events_enabled": false,
+      "special_events_not_enabled_reason": "CompatibleComponentsNotFound"
+    },
+    "a_vector_recall_meta_info": {
+      "rt_vector_eligible_query": false,
+      "a_segmentation_applied": true,
+      "a_source_search_term": "milk",
+      "a_query_segmentations": [
+        "HEAD",
+        "TOP_1L"
+      ],
+      "a_query_segmentations_count": 2,
+      "top_segment": "HEAD",
+      "source_top_segment": "HEAD"
+    },
+    "explore_exploit_meta_info": {
+      "masterFlagEnabled": true,
+      "exploreExploitNotShownReason": "EXPLORE_V2_NOT_IN_TEST_VARIANT"
+    },
+    "ads_banner_widget_instrumentation_info": {
+      "candidates_processed": 0
+    },
+    "consolidated_banner_widget_instrumentation": {
+      "widgets_added": [],
+      "widgets_rejected": [],
+      "conflicts_resolved": 0
+    },
+    "ads_meta": {
+      "deboosting": null,
+      "fly_wheel": null
+    },
+    "aisle_experience_instrumentation_info": {
+      "aisle_experience_shown": false,
+      "aisle_eligible_query": false,
+      "aisle_experience_not_shown_reason": "AisleExperienceExperimentNotEnabled"
+    },
+    "convo_commerce_widget_info": {
+      "is_convo_commerce_widget_enabled": false,
+      "convo_commerce_widget_not_shown_reason": "prompts list is empty"
+    },
+    "tertiary_store_deboosted_instrumentation": {
+      "tertiary_deboosting_default_done": false,
+      "tertiary_deboosting_explore_done": false,
+      "tertiary_deboosting_vector_done": false
+    },
+    "explore_expansion_instrumentation_info": {
+      "masterFlagEnabled": false,
+      "enabled": false
+    },
+    "model_meta_info": {
+      "head_or_tail_ranker_model_meta": {
+        "model_output_product_count": 0
+      },
+      "n1_ranker_model_meta": {
+        "model_output_product_count": 0
+      },
+      "overall_ranker_model_meta": {
+        "model_output_product_count": 0
+      }
+    },
+    "substitution_experience_info": {},
+    "buy_again_oos_info": {
+      "buy_again_oos_count": 0,
+      "buy_again_oos_pvids": "",
+      "buy_again_top_two_oos_count": 0
+    },
+    "hook_sku_oos_info": {
+      "hook_sku_oos_count": 0,
+      "hook_sku_oos_pvids": ""
+    },
+    "query_segmentation_info": {
+      "is_realtime_model_data_fetched": false,
+      "realtime_model_not_enabled_reason": "skipped_logged_out_user"
+    },
+    "atlas_fallback_reason": "empty_user",
+    "query_similarity_meta": {
+      "query_similarity_done": false,
+      "query_similarity_not_done_reason": "below_segment_threshold",
+      "similar_query_pst_data_exist": false
+    },
+    "ads_organic_overlap_meta": {},
+    "relevance_ranking_meta": {},
+    "search_assist_filters_meta": {
+      "assist_widget_present": false,
+      "assist_dimensions_rendered": 0
+    },
+    "is_sfs_proxy": true
+  },
+  "experiments": {
+    "OR2_MIGRATION_EXPERIMENT": {
+      "experimentName": "search_or2_migration",
+      "experimentId": "dummy_id_for_or2_migration_experiment",
+      "variantName": "test2"
+    },
+    "PVID_SEARCH_CATALOGUE_EXPERIMENT": {
+      "experimentName": "pvid_search_catalogue_experiment",
+      "experimentId": "2adb51f8-afec-43dd-b055-6aa48fce2d73",
+      "variantName": "test"
+    },
+    "SEMANTIC_EXPERIMENT_V4": {
+      "experimentName": "vector_recall_v8",
+      "experimentId": "479283b9-7a7f-4518-83c5-cd3900314c40",
+      "variantName": "semantic_variant_3"
+    }
+  },
+  "pageType": "normal",
+  "stickyHeaders": [
+    0
+  ],
+  "isProductGridEnabled": true,
+  "isFiltersRevampEnabled": false,
+  "pageMeta": {
+    "viewMeta": {},
+    "refreshResolver": {
+      "config": {
+        "appParams": {
+          "queryTerm": "milk",
+          "pageType": "search",
+          "productGridSize": 3
+        }
+      },
+      "url": "cfs/api/v1/bulk-widget-data",
+      "subscriptions": [
+        "cart_change"
+      ],
+      "type": "cfs_upsell_resolver"
+    },
+    "showAtcShimmer": true,
+    "pageExpiryTTLInMinutes": 5
+  },
+  "nextPageParams": {
+    "filterMode": 1,
+    "pageNumber": 1
+  },
+  "filterMode": 1
+}

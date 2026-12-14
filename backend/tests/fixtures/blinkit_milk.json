@@ -1,0 +1,327 @@
+{
+  "is_success": true,
+  "response": {
+    "snippets": [
+      {
+        "widget_type": "product_card_snippet_type_2",
+        "data": {
+          "product_id": "560906",
+          "name": {
+            "text": "Mother Dairy Cow Milk",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "normal_price": {
+            "text": "₹65",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "semibold"
+            }
+          },
+          "variant": {
+            "text": "1 ltr",
+            "color": {
+              "type": "grey",
+              "tint": "700"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "image": {
+            "url": "https://cdn.grofers.com/da/cms-assets/cms/product/rc-upload-1780632898141-15.png"
+          },
+          "inventory": 12,
+          "is_sold_out": false
+        }
+      },
+      {
+        "widget_type": "product_card_snippet_type_2",
+        "data": {
+          "product_id": "637879",
+          "name": {
+            "text": "Country Delight Buffalo Milk",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "normal_price": {
+            "text": "₹59",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "semibold"
+            }
+          },
+          "mrp": {
+            "text": "₹62",
+            "color": {
+              "type": "grey",
+              "tint": "600"
+            },
+            "font": {
+              "size": "100",
+              "weight": "regular"
+            },
+            "is_markdown": 1
+          },
+          "variant": {
+            "text": "450 ml",
+            "color": {
+              "type": "grey",
+              "tint": "700"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "image": {
+            "url": "https://cdn.grofers.com/da/cms-assets/cms/product/6e7eba87-a136-409a-9aab-7022ca4051be.png"
+          },
+          "inventory": 3,
+          "is_sold_out": false
+        }
+      },
+      {
+        "widget_type": "product_card_snippet_type_2",
+        "data": {
+          "product_id": "160704",
+          "name": {
+            "text": "Amul Cow Milk",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "normal_price": {
+            "text": "₹33",
+            "color": {
+              "type": "black",
+              "tint": "900"
+            },
+            "font": {
+              "size": "200",
+              "weight": "semibold"
+            }
+          },
+          "variant": {
+            "text": "500 ml",
+            "color": {
+              "type": "grey",
+              "tint": "700"
+            },
+            "font": {
+              "size": "200",
+              "weight": "medium"
+            }
+          },
+          "image": {
+            "url": "https://cdn.grofers.com/da/cms-assets/cms/product/rc-upload-1770981407245-4.png"
+          },
+          "inventory": 12,
+          "is_sold_out": false
+        }
+      }
+    ],
+    "layout_config": {
+      "bg_color": {
+        "type": "indigo",
+        "tint": "050"
+      },
+      "padding": "0,0,0,8"
+    },
+    "pagination": {
+      "next_url": "/v1/layout/search?offset=12&limit=12&actual_query=milk&last_snippet_type=product_card_snippet_type_2&last_widget_type=listing_container&page_index=1&q=milk&search_count=36&search_method=basic&search_type=type_to_search&should_send_session_context=true&tab_position=0&total_entities_processed=1&total_pagination_items=36"
+    },
+    "tracking": {
+      "le_meta": {
+        "id": "search_layout",
+        "revision_id": "",
+        "name": "search",
+        "custom_data": {
+          "child_widget_id": "0",
+          "entity_type": "",
+          "filters_present": "",
+          "page_type": "Global Search",
+          "search_actual_keyword": "milk",
+          "search_input_keyword": "milk",
+          "search_keyword_image": "https://cdn.grofers.com/da/cms-assets/cms/product/74b0d3be-111c-4342-ac27-43fd7bb54793.png",
+          "search_keyword_parent": "type_to_search",
+          "search_keyword_type": "type_to_search",
+          "search_previous_keyword": "",
+          "search_result_count": "12",
+          "selected_tab": "",
+          "selected_tab_key": "",
+          "selected_tab_position": 0,
+          "suggestion_type": "",
+          "suggestion_value": ""
+        }
+      },
+      "event_name": "Search Page Visit"
+    },
+    "page_actions": [
+      {
+        "add_to_search_history": {
+          "keyword": "milk",
+          "search_type": "history",
+          "image_url": "https://cdn.grofers.com/da/cms-assets/cms/product/74b0d3be-111c-4342-ac27-43fd7bb54793.png",
+          "api_params": {
+            "body_params": {
+              "doc_id": "",
+              "entity_image_url": "",
+              "entity_name": "",
+              "entity_type": "",
+              "id": 0
+            },
+            "query_params": {
+              "q": "milk",
+              "search_type": "history"
+            },
+            "url": "/v1/layout/search",
+            "request_method": "POST"
+          }
+        },
+        "type": "add_to_search_history"
+      },
+      {
+        "save_key_value": {
+          "key": "session_context",
+          "value": "{\"searched_entities\":[{\"search_query\":\"milk\",\"entity\":{\"id\":1497,\"type\":\"keyterm\",\"name\":\"milk\"},\"last_searched_at\":1797230613}]}",
+          "storage_type": "in_memory"
+        },
+        "type": "save_key_value"
+      }
+    ],
+    "page_level_components": {
+      "sticky": {
+        "footer_snippets": [
+          {
+            "data": {
+              "click_action": {
+                "type": "open_cart_preview"
+              },
+              "button_data": {
+                "size": "large",
+                "type": "solid",
+                "text": "Proceed",
+                "click_action": {
+                  "blinkit_deeplink": {
+                    "url": "grofers://cart"
+                  },
+                  "type": "blinkit_deeplink"
+                },
+                "accessibility_info": {
+                  "text": "Go to cart"
+                }
+              }
+            },
+            "tracking": {
+              "widget_meta": {
+                "widget_id": "cart-strip-v2"
+              },
+              "impression_map": {
+                "event_name": "Cart Footer Strip Shown"
+              },
+              "click_map": {
+                "event_name": "Cart Footer Strip Clicked"
+              },
+              "entry_source_map": {
+                "entry_source_id": "cart-strip-v2",
+                "entry_source_position": 1
+              },
+              "common_attributes": {
+                "widget_position": 1
+              },
+              "interactions_map": {
+                "BUTTON_CTA": {
+                  "event_source_identifier": "BUTTON_CTA"
+                },
+                "CHECKOUT_STRIP": {
+                  "event_source_identifier": "CHECKOUT_STRIP"
+                }
+              }
+            },
+            "widget_type": "cart_strip_v2_vr",
+            "layout_config": {}
+          }
+        ]
+      }
+    },
+    "subscribers": {
+      "UPDATE_ETA": {
+        "common_actions": [
+          {
+            "fetch_api": {
+              "url": "v1/actions/get_updated_eta",
+              "type": "POST"
+            },
+            "type": "fetch_api"
+          }
+        ]
+      },
+      "WISHLIST": {}
+    }
+  },
+  "postback_params": {
+    "applied_filters": null,
+    "monet_assets": [
+      {
+        "name": "ads_vertical_banner",
+        "processed": 0,
+        "total": 0
+      }
+    ],
+    "postback_meta": {
+      "processedGroupIds": [
+        2056997,
+        2056955,
+        2056959,
+        2056984,
+        3545916,
+        1324674,
+        2056961,
+        2908416,
+        2908418,
+        143225,
+        3199757,
+        1286077
+      ],
+      "pageMeta": {
+        "scrollMeta": [
+          {
+            "entitiesCount": 36
+          }
+        ]
+      }
+    },
+    "previous_search_query": "milk",
+    "processed_rails": {},
+    "similar_entities": null,
+    "sort": "",
+    "vertical_cards_processed": 12
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "statusCode": 0,
+  "data": {
+    "cards": [
+      {
+        "card": {
+          "card": {
+            "@type": "type.googleapis.com/swiggy.gandalf.widgets.v2.GridWidget",
+            "header": null,
+            "layout": {
+              "rows": 1,
+              "columns": 2,
+              "horizontalScrollEnabled": false,
+              "shouldSnap": false,
+              "itemSpacing": 0,
+              "lineSpacing": 0,
+              "widgetPadding": null,
+              "containerStyle": null,
+              "viewPort": 0,
+              "scrollBar": null,
+              "autoScrollConfig": null,
+              "separatorConfig": null,
+              "backgroundColor": "",
+              "widgetBorderStyle": null,
+              "widgetTheme": null,
+              "ordering": "ORDERING_INVALID",
+              "dotScrollBar": null,
+              "displayStyle": "",
+              "backgroundAssetId": "",
+              "pageScrollBar": null,
+              "scrollAnimationType": "SCROLL_ANIMATION_TYPE_INVALID",
+              "foregroundAsset": null,
+              "isInfiniteScroll": false,
+              "backgroundInfo": null,
+              "gyroConfig": null,
+              "customStyle": null,
+              "arrowEnabled": false,
+              "edgeToEdgeScroll": false
+            },
+            "id": "",
+            "gridElements": {
+              "infoWithStyle": {
+                "@type": "type.googleapis.com/swiggy.im.v1.ItemCollectionCard",
+                "viewType": "VIEW_TYPE_FULL_WIDTH",
+                "items": [
+                  {
+                    "displayName": "Country Delight Buffalo Milk",
+                    "productId": "PSHOXYIK8Y",
+                    "variations": [
+                      {
+                        "displayName": "Country Delight Buffalo Milk",
+                        "quantityDescription": "450 ml x 2",
+                        "imageIds": [
+                          "NI_CATALOG/IMAGES/CIW/2025/12/26/9d57c62c-d381-47fe-b76f-61a1fce172af_668805_1.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/772b7a17-ece6-4249-99c3-ec6365deb768_668805_2.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/7c6f5e13-4678-4e22-9e49-403bded104e2_668805_3.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/63e543ed-8538-442d-a830-977ea716b34c_668805_4.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/2b514357-fd09-4050-b122-d52a1c6ad1d3_668805_5.png"
+                        ],
+                        "price": {
+                          "mrp": {
+                            "currencyCode": "INR",
+                            "units": "124",
+                            "nanos": 0
+                          },
+                          "offerPrice": {
+                            "currencyCode": "INR",
+                            "units": "118",
+                            "nanos": 0
+                          },
+                          "unitLevelPrice": "13.1/100 ml",
+                          "discountValue": {
+                            "currencyCode": "INR",
+                            "units": "0",
+                            "nanos": 0
+                          },
+                          "offerApplied": {
+                            "listingDescription": "4% OFF",
+                            "superOffer": false,
+                            "movThreshold": 0,
+                            "offerHighlights": [
+                              {
+                                "text": "4% OFF",
+                                "textColor": "colorPositive"
+                              }
+                            ]
+                          },
+                          "maxSaverPrice": null,
+                          "flashSalePriceDetails": null,
+                          "salePrice": null
+                        },
+                        "weightInGrams": 900,
+                        "inventory": {
+                          "inStock": true,
+                          "lowStockText": ""
+                        },
+                        "skuId": "8Z6WI9SQ9B",
+                        "spinId": "O7AAYKNFHA"
+                      },
+                      {
+                        "displayName": "Country Delight Buffalo Milk",
+                        "quantityDescription": "450 ml",
+                        "imageIds": [
+                          "NI_CATALOG/IMAGES/CIW/2025/12/26/9d57c62c-d381-47fe-b76f-61a1fce172af_668805_1.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/772b7a17-ece6-4249-99c3-ec6365deb768_668805_2.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/7c6f5e13-4678-4e22-9e49-403bded104e2_668805_3.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/63e543ed-8538-442d-a830-977ea716b34c_668805_4.png",
+                          "NI_CATALOG/IMAGES/CIW/2025/6/19/2b514357-fd09-4050-b122-d52a1c6ad1d3_668805_5.png"
+                        ],
+                        "price": {
+                          "mrp": {
+                            "currencyCode": "INR",
+                            "units": "62",
+                            "nanos": 0
+                          },
+                          "offerPrice": {
+                            "currencyCode": "INR",
+                            "units": "59",
+                            "nanos": 0
+                          },
+                          "unitLevelPrice": "13.1/100 ml",
+                          "discountValue": {
+                            "currencyCode": "INR",
+                            "units": "0",
+                            "nanos": 0
+                          },
+                          "offerApplied": {
+                            "listingDescription": "4% OFF",
+                            "superOffer": false,
+                            "movThreshold": 0,
+                            "offerHighlights": [
+                              {
+                                "text": "4% OFF",
+                                "textColor": "colorPositive"
+                              }
+                            ]
+                          },
+                          "maxSaverPrice": null,
+                          "flashSalePriceDetails": null,
+                          "salePrice": null
+                        },
+                        "weightInGrams": 450,
+                        "inventory": {
+                          "inStock": true,
+                          "lowStockText": ""
+                        },
+                        "skuId": "LYR6JDNJYI",
+                        "spinId": "57AOBV88KN"
+                      }
+                    ]
+                  }
+                ],
+                "itemStyle": {
+                  "width": {
+                    "type": "TYPE_RELATIVE",
+                    "value": 0.5,
+                    "reference": "RELATIVE_DIMENSION_REFERENCE_DEVICE_WIDTH"
+                  },
+                  "height": {
+                    "type": "TYPE_ABSOLUTE",
+                    "value": 255,
+                    "reference": "RELATIVE_DIMENSION_REFERENCE_INVALID"
+                  }
+                },
+                "themedItemStyle": null,
+                "themeType": "THEME_TYPE_INVALID",
+                "variantAttributes": null,
+                "macro": [],
+                "anchorTag": null,
+                "itemPlaceholder": null,
+                "cta": null,
+                "refreshConfig": null,
+                "callout": null,
+                "styleAttributes": null
+              }
+            },
+            "footer": null,
+            "meta": null,
+            "analytics": null,
+            "animation": null,
+            "scrollAnchor": null,
+            "frequencyCapping": null,
+            "entityId": "",
+            "entityType": "",
+            "showArrow": false,
+            "showScrollIndicator": false,
+            "disableEntranceAnimation": false,
+            "scrollIndicatorConfig": null,
+            "exploreMore": null
+          },
+          "relevance": null
+        }
+      },
+      {
+        "card": {
+          "card": {
+            "@type": "type.googleapis.com/swiggy.gandalf.widgets.v2.GridWidget",
+            "header": null,
+            "layout": {
+              "rows": 1,
+              "columns": 2,
+              "horizontalScrollEnabled": false,
+              "shouldSnap": false,
+              "itemSpacing": 0,
+              "lineSpacing": 0,
+              "widgetPadding": null,
+              "containerStyle": null,
+              "viewPort": 0,
+              "scrollBar": null,
+              "autoScrollConfig": null,
+              "separatorConfig": null,
+              "backgroundColor": "",
+              "widgetBorderStyle": null,
+              "widgetTheme": null,
+              "ordering": "ORDERING_INVALID",
+              "dotScrollBar": null,
+              "displayStyle": "",
+              "backgroundAssetId": "",
+              "pageScrollBar": null,
+              "scrollAnimationType": "SCROLL_ANIMATION_TYPE_INVALID",
+              "foregroundAsset": null,
+              "isInfiniteScroll": false,
+              "backgroundInfo": null,
+              "gyroConfig": null,
+              "customStyle": null,
+              "arrowEnabled": false,
+              "edgeToEdgeScroll": false
+            },
+            "id": "",
+            "gridElements": {
+              "infoWithStyle": {
+                "@type": "type.googleapis.com/swiggy.im.v1.ItemCollectionCard",
+                "viewType": "VIEW_TYPE_FULL_WIDTH",
+                "items": [
+                  {
+                    "displayName": "Nandini GoodLife Toned Milk",
+                    "productId": "CM7X2ZPHQY",
+                    "variations": [
+                      {
+                        "displayName": "Nandini GoodLife Toned Milk",
+                        "quantityDescription": "500 ml x 4",
+                        "imageIds": [
+                          "NI_CATALOG/IMAGES/ciw/2025/12/17/7b89b030-72fb-4a4a-8743-287bdf12d6a2_LDKB3T3EOY_MN_16122025.png",
+                          "zskvysfayu0blj1klzu5",
+                          "plznva9ewhsl3dom9c7h",
+                          "wviseugtmq61xqu9epym",
+                          "huc8fjkx7eyxe3e202a9"
+                        ],
+                        "price": {
+                          "mrp": {
+                            "currencyCode": "INR",
+                            "units": "164",
+                            "nanos": 0
+                          },
+                          "offerPrice": {
+                            "currencyCode": "INR",
+                            "units": "164",
+                            "nanos": 0
+                          },
+                          "unitLevelPrice": "8.2/100 ml",
+                          "discountValue": {
+                            "currencyCode": "INR",
+                            "units": "0",
+                            "nanos": 0
+                          },
+                          "offerApplied": {
+                            "listingDescription": "",
+                            "superOffer": false,
+                            "movThreshold": 0,
+                            "offerHighlights": []
+                          },
+                          "maxSaverPrice": null,
+                          "flashSalePriceDetails": null,
+                          "salePrice": null
+                        },
+                        "weightInGrams": 2000,
+                        "inventory": {
+                          "inStock": true,
+                          "lowStockText": ""
+                        },
+                        "skuId": "9TTKNNR6KU",
+                        "spinId": "G0S78GGG85"
+                      },
+                      {
+                        "displayName": "Nandini GoodLife Toned Milk",
+                        "quantityDescription": "500 ml x 2",
+                        "imageIds": [
+                          "NI_CATALOG/IMAGES/ciw/2025/12/17/7b89b030-72fb-4a4a-8743-287bdf12d6a2_LDKB3T3EOY_MN_16122025.png",
+                          "zskvysfayu0blj1klzu5",
+                          "plznva9ewhsl3dom9c7h",
+                          "wviseugtmq61xqu9epym",
+                          "huc8fjkx7eyxe3e202a9"
+                        ],
+                        "price": {
+                          "mrp": {
+                            "currencyCode": "INR",
+                            "units": "82",
+                            "nanos": 0
+                          },
+                          "offerPrice": {
+                            "currencyCode": "INR",
+                            "units": "82",
+                            "nanos": 0
+                          },
+                          "unitLevelPrice": "8.2/100 ml",
+                          "discountValue": {
+                            "currencyCode": "INR",
+                            "units": "0",
+                            "nanos": 0
+                          },
+                          "offerApplied": {
+                            "listingDescription": "",
+                            "superOffer": false,
+                            "movThreshold": 0,
+                            "offerHighlights": []
+                          },
+                          "maxSaverPrice": null,
+                          "flashSalePriceDetails": null,
+                          "salePrice": null
+                        },
+                        "weightInGrams": 1000,
+                        "inventory": {
+                          "inStock": true,
+                          "lowStockText": ""
+                        },
+                        "skuId": "5MK5A1JJ4B",
+                        "spinId": "0NQHHRJBB5"
+                      },
+                      {
+                        "displayName": "Nandini GoodLife Toned Milk",
+                        "quantityDescription": "500 ml",
+                        "imageIds": [
+                          "NI_CATALOG/IMAGES/ciw/2025/12/17/7b89b030-72fb-4a4a-8743-287bdf12d6a2_LDKB3T3EOY_MN_16122025.png",
+                          "zskvysfayu0blj1klzu5",
+                          "plznva9ewhsl3dom9c7h",
+                          "wviseugtmq61xqu9epym",
+                          "huc8fjkx7eyxe3e202a9"
+                        ],
+                        "price": {
+                          "mrp": {
+                            "currencyCode": "INR",
+                            "units": "41",
+                            "nanos": 0
+                          },
+                          "offerPrice": {
+                            "currencyCode": "INR",
+                            "units": "41",
+                            "nanos": 0
+                          },
+                          "unitLevelPrice": "8.2/100 ml",
+                          "discountValue": {
+                            "currencyCode": "INR",
+                            "units": "0",
+                            "nanos": 0
+                          },
+                          "offerApplied": {
+                            "listingDescription": "",
+                            "superOffer": false,
+                            "movThreshold": 0,
+                            "offerHighlights": []
+                          },
+                          "maxSaverPrice": null,
+                          "flashSalePriceDetails": null,
+                          "salePrice": null
+                        },
+                        "weightInGrams": 500,
+                        "inventory": {
+                          "inStock": true,
+                          "lowStockText": ""
+                        },
+                        "skuId": "CMAVS4M8VW",
+                        "spinId": "LDKB3T3EOY"
+                      }
+                    ]
+                  }
+                ],
+                "itemStyle": {
+                  "width": {
+                    "type": "TYPE_RELATIVE",
+                    "value": 0.5,
+                    "reference": "RELATIVE_DIMENSION_REFERENCE_DEVICE_WIDTH"
+                  },
+                  "height": {
+                    "type": "TYPE_ABSOLUTE",
+                    "value": 255,
+                    "reference": "RELATIVE_DIMENSION_REFERENCE_INVALID"
+                  }
+                },
+                "themedItemStyle": null,
+                "themeType": "THEME_TYPE_INVALID",
+                "variantAttributes": null,
+                "macro": [],
+                "anchorTag": null,
+                "itemPlaceholder": null,
+                "cta": null,
+                "refreshConfig": null,
+                "callout": null,
+                "styleAttributes": null
+              }
+            },
+            "footer": null,
+            "meta": null,
+            "analytics": null,
+            "animation": null,
+            "scrollAnchor": null,
+            "frequencyCapping": null,
+            "entityId": "",
+            "entityType": "",
+            "showArrow": false,
+            "showScrollIndicator": false,
+            "disableEntranceAnimation": false,
+            "scrollIndicatorConfig": null,
+            "exploreMore": null
+          },
+          "relevance": null
+        }
+      }
+    ],
+    "statusCode": 0,
+    "statusMessage": ""
+  }
+}

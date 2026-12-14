@@ -1,0 +1,737 @@
+{
+  "tabs": [
+    {
+      "product_info": {
+        "products": [
+          {
+            "id": "40147618",
+            "desc": "Full Cream Milk",
+            "sku_max_quantity": 0,
+            "pack_desc": "Pouch",
+            "hide_default_pack_size_widget": false,
+            "sort_index_pos": 0,
+            "cart_count": 0,
+            "is_best_value": false,
+            "is_pre_booking_enabled": false,
+            "magnitude": "500",
+            "sku_deck_type": "old_deck",
+            "show_only_tag": false,
+            "subscription_nudge_flag": false,
+            "number_of_skus_sold": "7.4K+ sold (1 mo)",
+            "w": "500 ml",
+            "absolute_url": "/pd/40147618/dodla-full-cream-milk-500-ml-pouch/",
+            "unit": "ml",
+            "usp": "",
+            "requested_sku_id": "40147618",
+            "availability": {
+              "avail_status": "001",
+              "display_mrp": true,
+              "display_sp": true,
+              "not_for_sale": false,
+              "button": "Add",
+              "show_express": false
+            },
+            "pricing": {
+              "offer_communication": null,
+              "available_offer_type": "offer",
+              "offer_badge_text": "",
+              "emi_offers": {},
+              "bank_offers": {},
+              "discount": {
+                "deal_type": null,
+                "deal_score": 0.18788,
+                "mrp": "40",
+                "mrp_per_pack": null,
+                "d_text": "3% OFF",
+                "d_avail": "true",
+                "prim_price": {
+                  "sp": "39",
+                  "rsp": "39",
+                  "sp_per_pack": null,
+                  "icon": {
+                    "base_url": null,
+                    "image": null,
+                    "format": null
+                  },
+                  "desc": "",
+                  "base_price": "7.8",
+                  "base_unit": "100ml"
+                },
+                "sec_price": {
+                  "sp": null,
+                  "icon": null,
+                  "desc": null,
+                  "background": null
+                },
+                "subscription_price": "39",
+                "camp_detail": {
+                  "c": [
+                    4652511
+                  ],
+                  "r_c": [
+                    4652511
+                  ],
+                  "d_t": "percent",
+                  "d_v": 2.5,
+                  "v_f": 1,
+                  "c_f": 0,
+                  "m_f": 0,
+                  "on_inv_v_f": 0,
+                  "off_inv_v_f": 1,
+                  "on_inv_c_f": 0,
+                  "off_inv_c_f": 0,
+                  "on_inv_m_f": 0,
+                  "off_inv_m_f": 0,
+                  "narq": 9999999,
+                  "dual_pricing": false
+                },
+                "offer_entry_text": "",
+                "offer_available": "false"
+              },
+              "promo": null,
+              "subscribe": {
+                "desc": null,
+                "desc_label": null,
+                "subs_sp": null,
+                "subs_c": []
+              },
+              "offer": {}
+            },
+            "variant_info": [],
+            "sku_badge": null,
+            "usps": [],
+            "images": [
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618_3-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618_3-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618_3-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618_3-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618_3-dodla-full-cream-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618-2_2-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618-2_2-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618-2_2-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618-2_2-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618-2_2-dodla-full-cream-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618-3_2-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618-3_2-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618-3_2-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618-3_2-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618-3_2-dodla-full-cream-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618-4_2-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618-4_2-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618-4_2-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618-4_2-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618-4_2-dodla-full-cream-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618-5_2-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618-5_2-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618-5_2-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618-5_2-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618-5_2-dodla-full-cream-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147618-6_1-dodla-full-cream-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147618-6_1-dodla-full-cream-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147618-6_1-dodla-full-cream-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147618-6_1-dodla-full-cream-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147618-6_1-dodla-full-cream-milk.jpg"
+              }
+            ],
+            "subscription_info": null,
+            "variable_weight": null,
+            "brand": {
+              "name": "Dodla",
+              "slug": "dodla",
+              "url": "/pb/dodla/"
+            },
+            "tags": [
+              {
+                "header": "FIT & ACTIVE",
+                "values": [
+                  {
+                    "display_name": "Dairy & Eggs",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=fit-active--dairy-eggs",
+                    "url": "/ts/18746/fit-active/dairy-eggs"
+                  }
+                ]
+              },
+              {
+                "header": "PITRA PAKSH",
+                "values": [
+                  {
+                    "display_name": "Satvik foods",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=pitra-paksh--satvik-foods",
+                    "url": "/ts/22731/pitra-paksh/satvik-foods"
+                  }
+                ]
+              },
+              {
+                "header": "SNF CONTENT",
+                "values": [
+                  {
+                    "display_name": "9%",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=snf-content_1--9",
+                    "url": "/ts/24246/snf-content_1/9"
+                  }
+                ]
+              },
+              {
+                "header": "FAT CONTENT",
+                "values": [
+                  {
+                    "display_name": "6%",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=fat-content_1--6",
+                    "url": "/ts/24250/fat-content_1/6"
+                  }
+                ]
+              },
+              {
+                "header": "KIDS’ NUTRITION",
+                "values": [
+                  {
+                    "display_name": "Calcium Rich Foods",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=kids-nutrition--calcium-rich-foods",
+                    "url": "/ts/19500/kids-nutrition/calcium-rich-foods"
+                  }
+                ]
+              },
+              {
+                "header": "COUNTRY OF ORIGIN",
+                "values": [
+                  {
+                    "display_name": "India",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=country-of-origin--india",
+                    "url": "/ts/173/country-of-origin/india"
+                  }
+                ]
+              },
+              {
+                "header": "CHHATH PUJA",
+                "values": [
+                  {
+                    "display_name": "Hawan needs",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=chhath-puja--hawan-needs",
+                    "url": "/ts/34706/chhath-puja/hawan-needs"
+                  }
+                ]
+              },
+              {
+                "header": "SHELF LIFE",
+                "values": [
+                  {
+                    "display_name": "2 Days",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=shelf-life_1--2-days",
+                    "url": "/ts/23951/shelf-life_1/2-days"
+                  }
+                ]
+              },
+              {
+                "header": "MILK TYPE",
+                "values": [
+                  {
+                    "display_name": "Fresh Milk",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=milk-type--fresh-milk",
+                    "url": "/ts/4956/milk-type/fresh-milk"
+                  },
+                  {
+                    "display_name": "Full Cream Milk",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=milk-type--full-cream-milk",
+                    "url": "/ts/5134/milk-type/full-cream-milk"
+                  },
+                  {
+                    "display_name": "Full Cream Milk",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=milk-type_1--full-cream-milk",
+                    "url": "/ts/24231/milk-type_1/full-cream-milk"
+                  }
+                ]
+              },
+              {
+                "header": "FOOD PREFERENCE",
+                "values": [
+                  {
+                    "display_name": "Vegetarian",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=food-preference--vegetarian",
+                    "url": "/ts/787/food-preference/vegetarian"
+                  }
+                ]
+              }
+            ],
+            "theme": {},
+            "category": {
+              "tlc_name": "Bakery, Cakes & Dairy",
+              "tlc_slug": "bakery-cakes-dairy",
+              "mlc_name": "Dairy",
+              "mlc_slug": "dairy",
+              "mlc_id": 1399,
+              "llc_name": "Fresh Milk",
+              "llc_slug": "type=pc&slug=fresh-milk",
+              "llc_id": 1913
+            },
+            "additional_attr": {
+              "info": [
+                {
+                  "type": "food_type",
+                  "label": "veg",
+                  "sub_type": "veg"
+                }
+              ]
+            },
+            "combo": null,
+            "children": [],
+            "rewards": [],
+            "rating_info": {
+              "avg_rating": null,
+              "rating_count": null,
+              "review_count": null,
+              "sku_id": null
+            },
+            "visibility": {
+              "path_id": 10864,
+              "fc_id": 1820,
+              "sa_id": 19224,
+              "supply_chain_ecs": null
+            },
+            "additional_info": {
+              "per_unit_pd_page": true,
+              "per_unit_listing_page": true
+            },
+            "video_links": [],
+            "gif_links": [],
+            "ctas": {
+              "data": []
+            },
+            "ean_code": "40147618",
+            "parent_info": {
+              "id": 604559,
+              "parent_product_id": null,
+              "child_product_id": null,
+              "order": 0,
+              "parent_id": 40147618,
+              "child_id": 40147618,
+              "is_default": 1,
+              "type": 1,
+              "created_by_id": 340420,
+              "updated_by_id": 340420,
+              "created_on": "2025-06-02 12:29:33",
+              "updated_on": "2025-06-02 12:29:33"
+            },
+            "high_affinity": [],
+            "inv_info": {
+              "skus": [
+                {
+                  "id": 40147618,
+                  "qty": 1,
+                  "fc_id": 1820
+                }
+              ]
+            },
+            "quality_report": {
+              "enabled": false,
+              "new_flow": false,
+              "reason": "feature_disabled"
+            },
+            "produce_story": null,
+            "product_reranking_scores": null,
+            "prescription_only": false,
+            "bxgy": null,
+            "is_free_reward": false,
+            "prescription_or_virtual_consult": false,
+            "show_quality_bottom_sheet_image": false,
+            "exchange_available": false,
+            "exchange_details": null,
+            "is_tobacco": false
+          },
+          {
+            "id": "40147616",
+            "desc": "Toned Milk",
+            "sku_max_quantity": 0,
+            "pack_desc": "Pouch",
+            "hide_default_pack_size_widget": false,
+            "sort_index_pos": 0,
+            "cart_count": 0,
+            "is_best_value": false,
+            "is_pre_booking_enabled": false,
+            "magnitude": "500",
+            "sku_deck_type": "old_deck",
+            "show_only_tag": false,
+            "subscription_nudge_flag": false,
+            "number_of_skus_sold": "3K+ sold (1 mo)",
+            "w": "500 ml",
+            "absolute_url": "/pd/40147616/dodla-toned-milk-500-ml-pouch/",
+            "unit": "ml",
+            "usp": "",
+            "requested_sku_id": "40147616",
+            "availability": {
+              "avail_status": "001",
+              "display_mrp": true,
+              "display_sp": true,
+              "not_for_sale": false,
+              "button": "Add",
+              "show_express": false
+            },
+            "pricing": {
+              "offer_communication": null,
+              "available_offer_type": "offer",
+              "offer_badge_text": "",
+              "emi_offers": {},
+              "bank_offers": {},
+              "discount": {
+                "deal_type": null,
+                "deal_score": null,
+                "mrp": "30",
+                "mrp_per_pack": null,
+                "d_text": "7% OFF",
+                "d_avail": "true",
+                "prim_price": {
+                  "sp": "28",
+                  "rsp": "28",
+                  "sp_per_pack": null,
+                  "icon": {
+                    "base_url": null,
+                    "image": null,
+                    "format": null
+                  },
+                  "desc": "",
+                  "base_price": "5.6",
+                  "base_unit": "100ml"
+                },
+                "sec_price": {
+                  "sp": null,
+                  "icon": null,
+                  "desc": null,
+                  "background": null
+                },
+                "subscription_price": "28",
+                "camp_detail": {
+                  "c": [
+                    4652511
+                  ],
+                  "r_c": [
+                    4652511
+                  ],
+                  "d_t": "percent",
+                  "d_v": 6.67,
+                  "v_f": 2,
+                  "c_f": 0,
+                  "m_f": 0,
+                  "on_inv_v_f": 0,
+                  "off_inv_v_f": 2,
+                  "on_inv_c_f": 0,
+                  "off_inv_c_f": 0,
+                  "on_inv_m_f": 0,
+                  "off_inv_m_f": 0,
+                  "narq": 9999999,
+                  "dual_pricing": false
+                },
+                "offer_entry_text": "",
+                "offer_available": "false"
+              },
+              "promo": null,
+              "subscribe": {
+                "desc": null,
+                "desc_label": null,
+                "subs_sp": null,
+                "subs_c": []
+              },
+              "offer": {}
+            },
+            "variant_info": [],
+            "sku_badge": null,
+            "usps": [],
+            "images": [
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616_3-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616_3-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616_3-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616_3-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616_3-dodla-toned-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616-2_2-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616-2_2-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616-2_2-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616-2_2-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616-2_2-dodla-toned-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616-3_2-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616-3_2-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616-3_2-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616-3_2-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616-3_2-dodla-toned-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616-4_2-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616-4_2-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616-4_2-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616-4_2-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616-4_2-dodla-toned-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616-5_2-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616-5_2-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616-5_2-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616-5_2-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616-5_2-dodla-toned-milk.jpg"
+              },
+              {
+                "s": "https://www.bbassets.com/media/uploads/p/s/40147616-6_1-dodla-toned-milk.jpg",
+                "m": "https://www.bbassets.com/media/uploads/p/m/40147616-6_1-dodla-toned-milk.jpg",
+                "l": "https://www.bbassets.com/media/uploads/p/l/40147616-6_1-dodla-toned-milk.jpg",
+                "xl": "https://www.bbassets.com/media/uploads/p/xl/40147616-6_1-dodla-toned-milk.jpg",
+                "xxl": "https://www.bbassets.com/media/uploads/p/xxl/40147616-6_1-dodla-toned-milk.jpg"
+              }
+            ],
+            "subscription_info": null,
+            "variable_weight": null,
+            "brand": {
+              "name": "Dodla",
+              "slug": "dodla",
+              "url": "/pb/dodla/"
+            },
+            "tags": [
+              {
+                "header": "FIT & ACTIVE",
+                "values": [
+                  {
+                    "display_name": "Dairy & Eggs",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=fit-active--dairy-eggs",
+                    "url": "/ts/18746/fit-active/dairy-eggs"
+                  }
+                ]
+              },
+              {
+                "header": "PITRA PAKSH",
+                "values": [
+                  {
+                    "display_name": "Satvik foods",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=pitra-paksh--satvik-foods",
+                    "url": "/ts/22731/pitra-paksh/satvik-foods"
+                  }
+                ]
+              },
+              {
+                "header": "SNF CONTENT",
+                "values": [
+                  {
+                    "display_name": "8.5%",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=snf-content_1--85",
+                    "url": "/ts/24234/snf-content_1/85"
+                  }
+                ]
+              },
+              {
+                "header": "FAT CONTENT",
+                "values": [
+                  {
+                    "display_name": "3%",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=fat-content_1--3",
+                    "url": "/ts/24240/fat-content_1/3"
+                  }
+                ]
+              },
+              {
+                "header": "KIDS’ NUTRITION",
+                "values": [
+                  {
+                    "display_name": "Calcium Rich Foods",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=kids-nutrition--calcium-rich-foods",
+                    "url": "/ts/19500/kids-nutrition/calcium-rich-foods"
+                  }
+                ]
+              },
+              {
+                "header": "COUNTRY OF ORIGIN",
+                "values": [
+                  {
+                    "display_name": "India",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=country-of-origin--india",
+                    "url": "/ts/173/country-of-origin/india"
+                  }
+                ]
+              },
+              {
+                "header": "SHELF LIFE",
+                "values": [
+                  {
+                    "display_name": "2 Days",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=shelf-life_1--2-days",
+                    "url": "/ts/23951/shelf-life_1/2-days"
+                  }
+                ]
+              },
+              {
+                "header": "MILK TYPE",
+                "values": [
+                  {
+                    "display_name": "Toned Milk",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=milk-type--toned-milk",
+                    "url": "/ts/224/milk-type/toned-milk"
+                  },
+                  {
+                    "display_name": "Fresh Milk",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=milk-type--fresh-milk",
+                    "url": "/ts/4956/milk-type/fresh-milk"
+                  }
+                ]
+              },
+              {
+                "header": "FOOD PREFERENCE",
+                "values": [
+                  {
+                    "display_name": "Vegetarian",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=food-preference--vegetarian",
+                    "url": "/ts/787/food-preference/vegetarian"
+                  }
+                ]
+              },
+              {
+                "header": "PROCESSING",
+                "values": [
+                  {
+                    "display_name": "Toned",
+                    "dest_type": "product_list",
+                    "dest_slug": "type=tag&slug=processing_1--toned",
+                    "url": "/ts/30978/processing_1/toned"
+                  }
+                ]
+              }
+            ],
+            "theme": {},
+            "category": {
+              "tlc_name": "Bakery, Cakes & Dairy",
+              "tlc_slug": "bakery-cakes-dairy",
+              "mlc_name": "Dairy",
+              "mlc_slug": "dairy",
+              "mlc_id": 1399,
+              "llc_name": "Fresh Milk",
+              "llc_slug": "type=pc&slug=fresh-milk",
+              "llc_id": 1913
+            },
+            "additional_attr": {
+              "info": [
+                {
+                  "type": "food_type",
+                  "label": "veg",
+                  "sub_type": "veg"
+                }
+              ]
+            },
+            "combo": null,
+            "children": [],
+            "rewards": [],
+            "rating_info": {
+              "avg_rating": null,
+              "rating_count": null,
+              "review_count": null,
+              "sku_id": null
+            },
+            "visibility": {
+              "path_id": 10864,
+              "fc_id": 1820,
+              "sa_id": 19224,
+              "supply_chain_ecs": null
+            },
+            "additional_info": {
+              "per_unit_pd_page": true,
+              "per_unit_listing_page": true
+            },
+            "video_links": [],
+            "gif_links": [],
+            "ctas": {
+              "data": []
+            },
+            "ean_code": "8906024480328",
+            "parent_info": {
+              "id": 603557,
+              "parent_product_id": null,
+              "child_product_id": null,
+              "order": 0,
+              "parent_id": 40147616,
+              "child_id": 40147616,
+              "is_default": 1,
+              "type": 1,
+              "created_by_id": 340420,
+              "updated_by_id": 340420,
+              "created_on": "2025-06-02 12:29:10",
+              "updated_on": "2025-06-02 12:29:10"
+            },
+            "high_affinity": [],
+            "inv_info": {
+              "skus": [
+                {
+                  "id": 40147616,
+                  "qty": 1,
+                  "fc_id": 1820
+                }
+              ]
+            },
+            "quality_report": {
+              "enabled": false,
+              "new_flow": false,
+              "reason": "feature_disabled"
+            },
+            "produce_story": null,
+            "product_reranking_scores": null,
+            "prescription_only": false,
+            "bxgy": null,
+            "is_free_reward": false,
+            "prescription_or_virtual_consult": false,
+            "show_quality_bottom_sheet_image": false,
+            "exchange_available": false,
+            "exchange_details": null,
+            "is_tobacco": false
+          }
+        ],
+        "page": 1,
+        "number_of_pages": 18,
+        "total_count": 717,
+        "ps_or_search": false,
+        "show_deal_type": false,
+        "is_tobacco": false
+      },
+      "tab_info": {
+        "tab_type": "all",
+        "type": "ps",
+        "title": "all",
+        "slug": "milk",
+        "id": 9999
+      },
+      "search_info": {
+        "query_term": "milk",
+        "preserve_siblings_order": false,
+        "commonly_searched": [],
+        "top_category_source": "ps_affinity"
+      }
+    }
+  ]
+}
